@@ -23,6 +23,10 @@ mypy_path = [
     "packages/echo_sar_api/src",
 ]
 
+[[tool.mypy.overrides]]
+module = ["rasterio.*", "asf_search.*", "shapely.*"]
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--cov=echo_sar_core --cov-report=term-missing --cov-fail-under=85"

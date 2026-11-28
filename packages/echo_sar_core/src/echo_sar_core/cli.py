@@ -2,15 +2,29 @@
 
 from __future__ import annotations
 
+import json
+from datetime import datetime
+from pathlib import Path
+from typing import Annotated, Literal
+
 import typer
 
 from echo_sar_core import __version__
+from echo_sar_core.errors import EchoSarError
+from echo_sar_core.ingest.catalog import search_scenes
+from echo_sar_core.ingest.downloader import download_file, estimate_download_size
+from echo_sar_core.ingest.manifest import create_manifest, load_manifest, verify_manifest_files
+from echo_sar_core.ingest.sen1floods11 import generate_synthetic_chip
+from echo_sar_core.ingest.validators import validate_raster_tile
+from echo_sar_core.schemas import SceneMetadata, SceneQuery
 
 app = typer.Typer(
     name="echo-sar",
     help="ECHO-SAR: Reproducible Sentinel-1 SAR geospatial analytics CLI.",
     no_args_is_help=True,
 )
+ingest_app = typer.Typer(help="Ingest, validate, and manifest Sentinel-1 & benchmark data.")
+app.add_typer(ingest_app, name="ingest")
 
 
 @app.command()
@@ -23,6 +37,164 @@ def version() -> None:
 def status() -> None:
     """Report basic CLI readiness."""
     typer.echo("echo-sar-core ready")
+
+
+@ingest_app.command("search")
+def ingest_search(
+    bbox: Annotated[str, typer.Option(help="Comma-separated minx,miny,maxx,maxy in WGS84.")],
+    start: Annotated[str, typer.Option(help="ISO start date/datetime.")],
+    end: Annotated[str, typer.Option(help="ISO end date/datetime.")],
+    provider: Annotated[Literal["cdse", "asf"], typer.Option(help="Catalog provider.")] = "cdse",
+    orbit_direction: Annotated[Literal["ASCENDING", "DESCENDING"] | None, typer.Option()] = None,
+    relative_orbit: Annotated[int | None, typer.Option()] = None,
+    product_type: Annotated[Literal["GRD", "SLC"], typer.Option()] = "GRD",
+    max_results: Annotated[int, typer.Option(min=1, max=200)] = 5,
+    offline_fixture: Annotated[Path | None, typer.Option(help="Cached JSON fixture path.")] = None,
+    out: Annotated[Path | None, typer.Option(help="Optional JSON output path.")] = None,
+) -> None:
+    """Search Sentinel-1 scenes from CDSE STAC, ASF, or an offline fixture."""
+    parts = [float(x.strip()) for x in bbox.split(",")]
+    if len(parts) != 4:
+        raise typer.BadParameter("bbox must have 4 comma-separated floats: minx,miny,maxx,maxy")
+    query = SceneQuery(
+        bbox_wgs84=(parts[0], parts[1], parts[2], parts[3]),
+        start_date=datetime.fromisoformat(start.replace("Z", "+00:00")),
+        end_date=datetime.fromisoformat(end.replace("Z", "+00:00")),
+        orbit_direction=orbit_direction,
+        relative_orbit=relative_orbit,
+        product_type=product_type,
+        max_results=max_results,
+    )
+    try:
+        results = search_scenes(query, provider=provider, offline_fixture=offline_fixture)
+    except EchoSarError as exc:
+        typer.echo(f"ERROR: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+
+    payload = [s.model_dump(mode="json") for s in results]
+    text = json.dumps(payload, indent=2)
+    if out is not None:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text + "\n", encoding="utf-8")
+    typer.echo(f"Found {len(results)} scenes.")
+    if out is None:
+        typer.echo(text)
+
+
+@ingest_app.command("download")
+def ingest_download(
+    url: Annotated[str, typer.Option(help="URL to download.")],
+    dest: Annotated[Path, typer.Option(help="Destination file path.")],
+    expected_sha256: Annotated[str | None, typer.Option()] = None,
+    dry_run: Annotated[bool, typer.Option(help="Estimate size only without downloading.")] = False,
+    size_bytes: Annotated[int | None, typer.Option(help="Known byte size for dry-run.")] = None,
+) -> None:
+    """Download a file with resume & checksum verification, or run a size-estimate dry run."""
+    if dry_run:
+        dummy = SceneMetadata(
+            scene_id=dest.stem,
+            provider="cdse_stac",
+            acquisition_time=datetime.now(),
+            bbox_wgs84=(-180.0, -90.0, 180.0, 90.0),
+            size_bytes=size_bytes,
+            download_url=url,
+        )
+        typer.echo(json.dumps(estimate_download_size([dummy]), indent=2))
+        return
+
+    try:
+        out_path = download_file(url, dest, expected_sha256=expected_sha256)
+    except EchoSarError as exc:
+        typer.echo(f"ERROR: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(f"Downloaded: {out_path}")
+
+
+@ingest_app.command("validate")
+def ingest_validate(
+    path: Annotated[Path, typer.Argument(help="GeoTIFF tile path or manifest JSON path.")],
+    max_nodata_ratio: Annotated[float, typer.Option()] = 0.5,
+    expected_crs: Annotated[str | None, typer.Option()] = None,
+    require_vh: Annotated[bool, typer.Option()] = False,
+    base_dir: Annotated[Path | None, typer.Option()] = None,
+) -> None:
+    """Validate a raster tile or verify all files in a manifest JSON."""
+    try:
+        if path.suffix.lower() == ".json":
+            manifest = load_manifest(path)
+            count = verify_manifest_files(manifest, base_dir=base_dir)
+            typer.echo(f"Manifest OK: {count} assets verified for {manifest.event_name}.")
+        else:
+            req_pols = ("VH",) if require_vh else ()
+            info = validate_raster_tile(
+                path,
+                max_nodata_ratio=max_nodata_ratio,
+                expected_crs=expected_crs,
+                required_polarizations=req_pols,
+            )
+            typer.echo(json.dumps(info, indent=2))
+    except EchoSarError as exc:
+        typer.echo(f"VALIDATION FAILED: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+
+
+@ingest_app.command("manifest")
+def ingest_manifest(
+    event_name: Annotated[str, typer.Option(help="Event identifier (e.g., Ghana_demo).")],
+    out_path: Annotated[Path, typer.Option(help="Output manifest JSON path.")],
+    data_dir: Annotated[Path, typer.Option(help="Root data directory for cached files.")] = Path(
+        "data"
+    ),
+    sen1floods11_chip: Annotated[
+        str | None,
+        typer.Option(help="Optional Sen1Floods11 chip prefix (e.g., Ghana_103272) to fetch/cache."),
+    ] = None,
+    synthetic_fallback: Annotated[bool, typer.Option(help="Generate synthetic chip.")] = False,
+) -> None:
+    """Ingest demo chip(s) and write a reproducible event manifest."""
+    event_dir = data_dir / "raw" / event_name
+    event_dir.mkdir(parents=True, exist_ok=True)
+    asset_specs: list[tuple[str, str, str, Path]] = []
+    used_synthetic = False
+
+    if sen1floods11_chip is not None:
+        base_url = "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled"
+        s1_name = f"{sen1floods11_chip}_S1Hand.tif"
+        lbl_name = f"{sen1floods11_chip}_LabelHand.tif"
+        s1_dest = event_dir / s1_name
+        lbl_dest = event_dir / lbl_name
+
+        if synthetic_fallback:
+            parts = sen1floods11_chip.split("_", 1)
+            generate_synthetic_chip(
+                event_dir,
+                event=parts[0],
+                chip_id=parts[1] if len(parts) > 1 else "000001",
+            )
+            used_synthetic = True
+            s1_url = "synthetic://local"
+            lbl_url = "synthetic://local"
+        else:
+            s1_url = f"{base_url}/S1Hand/{s1_name}"
+            lbl_url = f"{base_url}/LabelHand/{lbl_name}"
+            if not s1_dest.exists():
+                download_file(s1_url, s1_dest)
+            if not lbl_dest.exists():
+                download_file(lbl_url, lbl_dest)
+
+        validate_raster_tile(s1_dest, expected_crs="EPSG:4326", required_polarizations=("VV", "VH"))
+        validate_raster_tile(lbl_dest, expected_crs="EPSG:4326")
+        asset_specs.append((sen1floods11_chip, "s1_hand", s1_url, s1_dest))
+        asset_specs.append((sen1floods11_chip, "label_hand", lbl_url, lbl_dest))
+
+    manifest = create_manifest(
+        event_name=event_name,
+        out_path=out_path,
+        asset_specs=asset_specs,
+        base_dir=data_dir,
+        synthetic_fallback=used_synthetic,
+    )
+    typer.echo(f"Wrote manifest {out_path} ({len(manifest.assets)} assets).")
 
 
 if __name__ == "__main__":
