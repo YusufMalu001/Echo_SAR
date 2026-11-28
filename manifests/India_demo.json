@@ -1,0 +1,25 @@
+{
+  "event_name": "India_demo",
+  "retrieval_date": "2026-11-28T14:46:39.280156Z",
+  "query": null,
+  "scenes": [],
+  "assets": [
+    {
+      "scene_id": "India_1050276",
+      "role": "s1_hand",
+      "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/India_1050276_S1Hand.tif",
+      "local_path": "raw/India_demo/India_1050276_S1Hand.tif",
+      "sha256": "14a6d3889427e4b3e4a2b13fbc664cbc9bc84c33a3f2a63553b67cc0743bb73f",
+      "size_bytes": 1668657
+    },
+    {
+      "scene_id": "India_1050276",
+      "role": "label_hand",
+      "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/India_1050276_LabelHand.tif",
+      "local_path": "raw/India_demo/India_1050276_LabelHand.tif",
+      "sha256": "b0f21694aa0a1e5a48ccc4f66e12f5a8b3f16e606164e6cafd789b6aed121ba9",
+      "size_bytes": 14909
+    }
+  ],
+  "synthetic_fallback": false
+}

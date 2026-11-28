@@ -1,0 +1,25 @@
+{
+  "event_name": "Pakistan_demo",
+  "retrieval_date": "2026-11-28T14:46:40.877720Z",
+  "query": null,
+  "scenes": [],
+  "assets": [
+    {
+      "scene_id": "Pakistan_43105",
+      "role": "s1_hand",
+      "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Pakistan_43105_S1Hand.tif",
+      "local_path": "raw/Pakistan_demo/Pakistan_43105_S1Hand.tif",
+      "sha256": "1594a4ab57da8f3ef16816661bdbba94669236364605465832047a8560c2252c",
+      "size_bytes": 1572835
+    },
+    {
+      "scene_id": "Pakistan_43105",
+      "role": "label_hand",
+      "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Pakistan_43105_LabelHand.tif",
+      "local_path": "raw/Pakistan_demo/Pakistan_43105_LabelHand.tif",
+      "sha256": "60fe4edb4e6ce61fad7cd3e8810e0f030712fccf2053e7996c786941ffcb0130",
+      "size_bytes": 1323
+    }
+  ],
+  "synthetic_fallback": false
+}

@@ -1,0 +1,25 @@
+{
+  "event_name": "Bolivia_demo",
+  "retrieval_date": "2026-11-28T14:46:45.199953Z",
+  "query": null,
+  "scenes": [],
+  "assets": [
+    {
+      "scene_id": "Bolivia_129334",
+      "role": "s1_hand",
+      "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Bolivia_129334_S1Hand.tif",
+      "local_path": "raw/Bolivia_demo/Bolivia_129334_S1Hand.tif",
+      "sha256": "9d09909c8067a8e0bbe1e2d6199a4656d3cf059c6c599f060d8f08ece3392646",
+      "size_bytes": 1764952
+    },
+    {
+      "scene_id": "Bolivia_129334",
+      "role": "label_hand",
+      "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Bolivia_129334_LabelHand.tif",
+      "local_path": "raw/Bolivia_demo/Bolivia_129334_LabelHand.tif",
+      "sha256": "8dc1ea3c75551a72dfe64ebf03286fdaa1c1c83e200f13a75c8c6b5c75a6bedf",
+      "size_bytes": 13085
+    }
+  ],
+  "synthetic_fallback": false
+}

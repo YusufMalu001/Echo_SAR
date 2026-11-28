@@ -1,0 +1,25 @@
+{
+  "event_name": "Spain_demo",
+  "retrieval_date": "2026-11-28T14:46:57.248342Z",
+  "query": null,
+  "scenes": [],
+  "assets": [
+    {
+      "scene_id": "Spain_1199913",
+      "role": "s1_hand",
+      "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Spain_1199913_S1Hand.tif",
+      "local_path": "raw/Spain_demo/Spain_1199913_S1Hand.tif",
+      "sha256": "343e99bb775af47d2fb690d04c1c71c56c751f179c13aa56c84992fd4e6b740f",
+      "size_bytes": 1491993
+    },
+    {
+      "scene_id": "Spain_1199913",
+      "role": "label_hand",
+      "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Spain_1199913_LabelHand.tif",
+      "local_path": "raw/Spain_demo/Spain_1199913_LabelHand.tif",
+      "sha256": "27fedadf6819805196eb1061a21e11ccb7ba26648a2424917b9de3174d45f2e0",
+      "size_bytes": 2348
+    }
+  ],
+  "synthetic_fallback": false
+}

@@ -1,0 +1,25 @@
+{
+  "event_name": "Ghana_demo",
+  "retrieval_date": "2026-11-28T14:46:50.998036Z",
+  "query": null,
+  "scenes": [],
+  "assets": [
+    {
+      "scene_id": "Ghana_5079",
+      "role": "s1_hand",
+      "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Ghana_5079_S1Hand.tif",
+      "local_path": "raw/Ghana_demo/Ghana_5079_S1Hand.tif",
+      "sha256": "5a598a0050e522fc8faf3ffbe8ce4edc3ad642d16c18ad1faa54574adf76f3c7",
+      "size_bytes": 1788448
+    },
+    {
+      "scene_id": "Ghana_5079",
+      "role": "label_hand",
+      "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Ghana_5079_LabelHand.tif",
+      "local_path": "raw/Ghana_demo/Ghana_5079_LabelHand.tif",
+      "sha256": "042647898ddeb5be7fd46494c5bc413e22413f21465b90d0d13f57d16f23ffa0",
+      "size_bytes": 1015
+    }
+  ],
+  "synthetic_fallback": false
+}
