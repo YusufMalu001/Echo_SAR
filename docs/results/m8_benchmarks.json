@@ -1,0 +1,146 @@
+[
+  {
+    "scene_size": "64x64",
+    "method": "static_db",
+    "runtime_ms": 0.22,
+    "peak_mem_mb": 0.16
+  },
+  {
+    "scene_size": "64x64",
+    "method": "otsu",
+    "runtime_ms": 0.78,
+    "peak_mem_mb": 0.15
+  },
+  {
+    "scene_size": "64x64",
+    "method": "kittler_illingworth",
+    "runtime_ms": 25.06,
+    "peak_mem_mb": 0.15
+  },
+  {
+    "scene_size": "64x64",
+    "method": "hsba",
+    "runtime_ms": 26.0,
+    "peak_mem_mb": 0.19
+  },
+  {
+    "scene_size": "64x64",
+    "method": "dist_fit",
+    "runtime_ms": 8.54,
+    "peak_mem_mb": 0.24
+  },
+  {
+    "scene_size": "64x64",
+    "method": "log_ratio_otsu",
+    "runtime_ms": 0.86,
+    "peak_mem_mb": 0.17
+  },
+  {
+    "scene_size": "64x64",
+    "method": "gamma_glrt_cfar",
+    "runtime_ms": 0.79,
+    "peak_mem_mb": 0.25
+  },
+  {
+    "scene_size": "64x64",
+    "method": "gmm_mrf",
+    "runtime_ms": 13.32,
+    "peak_mem_mb": 0.76
+  },
+  {
+    "scene_size": "256x256",
+    "method": "static_db",
+    "runtime_ms": 2.24,
+    "peak_mem_mb": 2.56
+  },
+  {
+    "scene_size": "256x256",
+    "method": "otsu",
+    "runtime_ms": 4.17,
+    "peak_mem_mb": 2.38
+  },
+  {
+    "scene_size": "256x256",
+    "method": "kittler_illingworth",
+    "runtime_ms": 26.72,
+    "peak_mem_mb": 2.38
+  },
+  {
+    "scene_size": "256x256",
+    "method": "hsba",
+    "runtime_ms": 29.29,
+    "peak_mem_mb": 2.88
+  },
+  {
+    "scene_size": "256x256",
+    "method": "dist_fit",
+    "runtime_ms": 10.25,
+    "peak_mem_mb": 2.31
+  },
+  {
+    "scene_size": "256x256",
+    "method": "log_ratio_otsu",
+    "runtime_ms": 5.05,
+    "peak_mem_mb": 2.63
+  },
+  {
+    "scene_size": "256x256",
+    "method": "gamma_glrt_cfar",
+    "runtime_ms": 6.07,
+    "peak_mem_mb": 3.88
+  },
+  {
+    "scene_size": "256x256",
+    "method": "gmm_mrf",
+    "runtime_ms": 181.34,
+    "peak_mem_mb": 12.07
+  },
+  {
+    "scene_size": "512x512",
+    "method": "static_db",
+    "runtime_ms": 10.85,
+    "peak_mem_mb": 10.25
+  },
+  {
+    "scene_size": "512x512",
+    "method": "otsu",
+    "runtime_ms": 14.71,
+    "peak_mem_mb": 9.25
+  },
+  {
+    "scene_size": "512x512",
+    "method": "kittler_illingworth",
+    "runtime_ms": 60.94,
+    "peak_mem_mb": 9.25
+  },
+  {
+    "scene_size": "512x512",
+    "method": "hsba",
+    "runtime_ms": 55.62,
+    "peak_mem_mb": 10.25
+  },
+  {
+    "scene_size": "512x512",
+    "method": "dist_fit",
+    "runtime_ms": 22.48,
+    "peak_mem_mb": 9.25
+  },
+  {
+    "scene_size": "512x512",
+    "method": "log_ratio_otsu",
+    "runtime_ms": 22.42,
+    "peak_mem_mb": 10.25
+  },
+  {
+    "scene_size": "512x512",
+    "method": "gamma_glrt_cfar",
+    "runtime_ms": 26.34,
+    "peak_mem_mb": 15.5
+  },
+  {
+    "scene_size": "512x512",
+    "method": "gmm_mrf",
+    "runtime_ms": 722.58,
+    "peak_mem_mb": 48.26
+  }
+]

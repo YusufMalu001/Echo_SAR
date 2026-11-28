@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use ECHO-SAR in your research, please cite it using this metadata."
+title: "ECHO-SAR: Reproducible Sentinel-1 SAR Geospatial Analytics and Flood Extent Mapping"
+version: 1.0.0
+date-released: 2026-11-28
+authors:
+  - family-names: Wala
+    given-names: Yusuf Malu Bhai
+    alias: YusufMalu001
+repository-code: "https://github.com/YusufMalu001/Echo_SAR"
+license: MIT
+keywords:
+  - sentinel-1
+  - sar
+  - flood-mapping
+  - remote-sensing
+  - conformal-prediction
+  - reproducibility

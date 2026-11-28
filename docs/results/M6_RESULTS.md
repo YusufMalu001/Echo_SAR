@@ -50,7 +50,7 @@ HSBA IoU scales monotonically with speckle looks (`L=1.5 -> 20.0`), while steep 
 | `timeseries_student_t` | 0.2727 | [0.0663, 0.5376] |
 
 ## 6. Classical vs. Small CPU U-Net (E12 — RQ7)
-- **SmallFloodUNet (CPU, 12 ep, 2.823s)**: IoU=`0.124091`, F1=`0.220785`, Boundary F1=`0.197307`.
+- **SmallFloodUNet (CPU, 12 ep, 3.971s)**: IoU=`0.124091`, F1=`0.220785`, Boundary F1=`0.197307`.
 - **Classical LOEO (`kittler_illingworth`)**: IoU=`0.842478`, F1=`0.914506`.
 
 ## 7. Uncertainty, Conformal Risk Control, & Detector Ensemble (E11 — RQ6)

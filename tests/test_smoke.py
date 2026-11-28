@@ -14,16 +14,16 @@ runner = CliRunner()
 
 def test_package_versions() -> None:
     """All workspace packages expose matching initial versions."""
-    assert core_version == "0.1.0"
-    assert analysis_version == "0.1.0"
-    assert api_version == "0.1.0"
+    assert core_version == "1.0.0"
+    assert analysis_version == "1.0.0"
+    assert api_version == "1.0.0"
 
 
 def test_cli_version() -> None:
     """CLI version command exits cleanly and prints version."""
     result = runner.invoke(app, ["version"])
     assert result.exit_code == 0
-    assert "echo-sar 0.1.0" in result.stdout
+    assert "echo-sar 1.0.0" in result.stdout
 
 
 def test_cli_status() -> None:

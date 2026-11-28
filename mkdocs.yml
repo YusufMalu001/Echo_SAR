@@ -1,0 +1,21 @@
+site_name: ECHO-SAR
+site_description: Reproducible Sentinel-1 SAR Geospatial Analytics & Flood Mapping
+theme:
+  name: material
+  palette:
+    scheme: slate
+nav:
+  - Home: index.md
+  - Quickstart: tutorials/quickstart.md
+  - Architecture: architecture/ARCHITECTURE.md
+  - Research:
+      - Literature Map: research/LITERATURE.md
+      - Research Questions: research/QUESTIONS.md
+      - M5 Results: results/M5_RESULTS.md
+      - M6 Results: results/M6_RESULTS.md
+  - Cards & Ethics:
+      - Method Cards: cards/METHOD_CARDS.md
+      - Data Card: cards/DATA_CARD.md
+      - U-Net Model Card: cards/MODEL_CARD_UNET.md
+      - Ethics & Limitations: ETHICS_AND_LIMITATIONS.md
+  - Paper: paper/REPORT.md

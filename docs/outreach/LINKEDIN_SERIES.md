@@ -1,0 +1,10 @@
+# ECHO-SAR 8-Post LinkedIn Series (Grounded Strictly in Measured Repo Results)
+
+1. **Post 1 — Why We Built ECHO-SAR**: Reproducibility in SAR flood mapping starts with SHA-256 manifests, `seed=42`, and `make reproduce` verifying byte-identical Parquet outputs across 5 climates (`India`, `Pakistan`, `Bolivia`, `Ghana`, `Spain`).
+2. **Post 2 — Speckle vs. Boundaries (`M3_stats.md`, `M5_RESULTS.md`)**: On `India_1050276`, `boxcar 7x7` boosts ENL by `2.317x` but blurs `67.23%` of labeled flood boundaries (`EPI=0.3033`), whereas `gamma_map 5x5` (`EPI=0.9262`) lifts Otsu IoU from `0.367` to `0.461`.
+3. **Post 3 — Why Classical Thresholds Win on Small Data (`M5_RESULTS.md`, `M6_RESULTS.md`)**: Under zero-leakage LOEO, `kittler_illingworth + gamma_map` achieves `IoU = 0.8425` on held-out `Bolivia_demo`, while a 4-event CPU-trained `SmallFloodUNet` scores `0.1241`.
+4. **Post 4 — Preprocessing Path Sensitivity (`M2_REPORT.md`, `M6_RESULTS.md`)**: Comparing `core_sigma0` vs. `-0.42 dB` shifted `hyp3_gamma0_rtc` yields `pearson_r = 0.9649` and negligible flat-chip IoU shift (`0.4473` vs. `0.4536`) because adaptive thresholding absorbs uniform offsets.
+5. **Post 5 — Terrain Masking Trade-offs (`M6_RESULTS.md`)**: `HAND <= 5 m` cuts false-positive commission by `+7.14%` (`IoU = 0.4607`) with `5.10%` recall loss, while naive `slope < 10 deg` drops recall by `14.42%`.
+6. **Post 6 — When Optical Loses to SAR (`M6_RESULTS.md`)**: Sentinel-2 NDWI beats SAR under clear skies (`IoU = 0.6013`), but crosses below SAR (`0.4473`) at **`40.0%` cloud cover** (`0.3974`).
+7. **Post 7 — Conformal Uncertainty Under Distribution Shift (`M6_RESULTS.md`)**: Split conformal (`alpha=0.10`) guarantees `90.0%` coverage in-distribution but drops to `61.24%` on unseen `Bolivia_demo`; 4-detector ensemble agreement still predicts correctness (`95.59%` vs. `46.13%`).
+8. **Post 8 — Shipping Research as Software (`M7_REPORT.md`, `m8_benchmarks.md`)**: `echo-sar` runs `hsba` in `55.62 ms` (`10.25 MB`) at `512x512`, backed by FastAPI + SQLite SSE jobs + Next.js workbench + Docker Compose.
