@@ -8,8 +8,11 @@ from pathlib import Path
 from typing import Annotated, Literal
 
 import typer
+import yaml
 
 from echo_sar_core import __version__
+from echo_sar_core.detect.detectors import DetectorConfig, DetectorMethod
+from echo_sar_core.detect.runner import run_detector, sweep_detectors
 from echo_sar_core.errors import EchoSarError
 from echo_sar_core.ingest.catalog import search_scenes
 from echo_sar_core.ingest.downloader import download_file, estimate_download_size
@@ -34,9 +37,11 @@ app = typer.Typer(
 ingest_app = typer.Typer(help="Ingest, validate, and manifest Sentinel-1 & benchmark data.")
 preprocess_app = typer.Typer(help="Calibrate, speckle-filter, QC, and compare SAR backends.")
 analyze_app = typer.Typer(help="Run statistical signal analysis and experiment reports.")
+detect_app = typer.Typer(help="Run flood/change detection algorithms and parameter sweeps.")
 app.add_typer(ingest_app, name="ingest")
 app.add_typer(preprocess_app, name="preprocess")
 app.add_typer(analyze_app, name="analyze")
+app.add_typer(detect_app, name="detect")
 
 
 @app.command()
@@ -287,6 +292,50 @@ def analyze_stats(
         seed=seed,
     )
     typer.echo(json.dumps(summary, indent=2))
+
+
+@detect_app.command("run")
+def detect_run(
+    post_path: Annotated[Path, typer.Argument(help="Post-event S1 or ProcessedScene COG.")],
+    out_dir: Annotated[Path, typer.Option(help="Output directory for ChangeResult & COGs.")],
+    method: Annotated[DetectorMethod, typer.Option()] = "hsba",
+    pre_path: Annotated[Path | None, typer.Option(help="Optional pre-event S1/COG.")] = None,
+    config_file: Annotated[Path | None, typer.Option("--config", help="YAML config.")] = None,
+) -> None:
+    """Run a single ChangeDetector and emit ChangeResult JSON + COGs."""
+    if config_file is not None:
+        raw_cfg = yaml.safe_load(config_file.read_text(encoding="utf-8")) or {}
+        cfg = DetectorConfig(**raw_cfg)
+    else:
+        cfg = DetectorConfig(method=method)
+
+    res = run_detector(cfg, post_path, out_dir, pre_path=pre_path)
+    typer.echo(res.model_dump_json(indent=2))
+
+
+@detect_app.command("sweep")
+def detect_sweep(
+    post_path: Annotated[Path, typer.Argument(help="Post-event S1 or ProcessedScene COG.")],
+    out_dir: Annotated[Path, typer.Option(help="Output directory for sweep results.")],
+    methods: Annotated[
+        str,
+        typer.Option(
+            help="Comma-separated methods (defaults to all 8+ single/bi-temporal methods)."
+        ),
+    ] = (
+        "static_db,otsu,kittler_illingworth,hsba,dist_fit,"
+        "log_ratio_otsu,log_ratio_ki,gamma_glrt_cfar,gmm_mrf"
+    ),
+    pre_path: Annotated[Path | None, typer.Option(help="Optional pre-event S1/COG.")] = None,
+    label_path: Annotated[Path | None, typer.Option(help="Optional LabelHand GeoTIFF.")] = None,
+) -> None:
+    """Run a sweep of ChangeDetectors and generate comparison summary + PNG."""
+    method_list = [m.strip() for m in methods.split(",") if m.strip()]
+    configs = [DetectorConfig(method=m) for m in method_list]  # type: ignore[arg-type]
+    results, fig = sweep_detectors(
+        configs, post_path, out_dir, pre_path=pre_path, label_path=label_path
+    )
+    typer.echo(f"Swept {len(results)} methods. Figure: {fig}")
 
 
 if __name__ == "__main__":

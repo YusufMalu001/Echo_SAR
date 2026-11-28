@@ -111,10 +111,13 @@ class ChangeResult(BaseModel):
     hand_threshold_m: float | None = None
     jrc_gsw_masked: bool = False
     mask_cog_path: str
+    score_cog_path: str | None = None
     probability_cog_path: str | None = None
     conformal_alpha: float | None = None
     flooded_area_km2: float
     runtime_seconds: float
+    parameters: dict[str, Any] = Field(default_factory=dict)
+    component_stats: dict[str, int | float] = Field(default_factory=dict)
 
 
 class ValidationReport(BaseModel):
