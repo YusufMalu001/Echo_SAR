@@ -309,6 +309,13 @@ class GMMMRFDetector(ChangeDetector):
         flat = x.reshape(-1, d)
         v_flat = valid_mask.ravel()
         obs = flat[v_flat]
+        if obs.shape[0] < 16:
+            return DetectorOutput(
+                score=np.zeros((h, w), dtype=np.float32),
+                mask=np.zeros((h, w), dtype=bool),
+                confidence=np.zeros((h, w), dtype=np.float32),
+                parameters={"mrf_beta": self.config.mrf_beta, "skipped": "insufficient_valid_px"},
+            )
 
         # Initialize 2 clusters by VH quantile
         vh_obs = obs[:, 1]

@@ -11,7 +11,7 @@ EVENTS=(
   "India_demo:India_1050276"
   "Pakistan_demo:Pakistan_43105"
   "Bolivia_demo:Bolivia_129334"
-  "Ghana_demo:Ghana_5079"
+  "Ghana_demo:Ghana_895194"
   "Spain_demo:Spain_1199913"
 )
 

@@ -1,24 +1,24 @@
 {
   "event_name": "Ghana_demo",
-  "retrieval_date": "2026-11-28T14:46:50.998036Z",
+  "retrieval_date": "2026-11-28T15:17:37.474343Z",
   "query": null,
   "scenes": [],
   "assets": [
     {
-      "scene_id": "Ghana_5079",
+      "scene_id": "Ghana_895194",
       "role": "s1_hand",
-      "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Ghana_5079_S1Hand.tif",
-      "local_path": "raw/Ghana_demo/Ghana_5079_S1Hand.tif",
-      "sha256": "5a598a0050e522fc8faf3ffbe8ce4edc3ad642d16c18ad1faa54574adf76f3c7",
-      "size_bytes": 1788448
+      "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Ghana_895194_S1Hand.tif",
+      "local_path": "raw/Ghana_demo/Ghana_895194_S1Hand.tif",
+      "sha256": "24f1e61b6d7c3a77b6f42c7277098cb08e88b59c568a6e024e1496a044b07361",
+      "size_bytes": 1790590
     },
     {
-      "scene_id": "Ghana_5079",
+      "scene_id": "Ghana_895194",
       "role": "label_hand",
-      "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Ghana_5079_LabelHand.tif",
-      "local_path": "raw/Ghana_demo/Ghana_5079_LabelHand.tif",
-      "sha256": "042647898ddeb5be7fd46494c5bc413e22413f21465b90d0d13f57d16f23ffa0",
-      "size_bytes": 1015
+      "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Ghana_895194_LabelHand.tif",
+      "local_path": "raw/Ghana_demo/Ghana_895194_LabelHand.tif",
+      "sha256": "833b291c4a59c6320eb7df30f916b3a862de3381583969da5c42f790e0b8657f",
+      "size_bytes": 2694
     }
   ],
   "synthetic_fallback": false
