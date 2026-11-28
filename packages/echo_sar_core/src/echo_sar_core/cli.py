@@ -39,11 +39,13 @@ preprocess_app = typer.Typer(help="Calibrate, speckle-filter, QC, and compare SA
 analyze_app = typer.Typer(help="Run statistical signal analysis and experiment reports.")
 detect_app = typer.Typer(help="Run flood/change detection algorithms and parameter sweeps.")
 validate_app = typer.Typer(help="Run M5 validation suite, LOEO, and Parquet results.")
+research_app = typer.Typer(help="Run M6 differentiating research experiments.")
 app.add_typer(ingest_app, name="ingest")
 app.add_typer(preprocess_app, name="preprocess")
 app.add_typer(analyze_app, name="analyze")
 app.add_typer(detect_app, name="detect")
 app.add_typer(validate_app, name="validate")
+app.add_typer(research_app, name="research")
 
 
 @app.command()
@@ -361,6 +363,28 @@ def validate_run(
         seed=seed,
     )
     typer.echo(json.dumps(summary, indent=2, default=str))
+
+
+@research_app.command("run")
+def research_run(
+    config: Annotated[Path, typer.Option("--config", help="YAML config path.")] = Path(
+        "configs/m6_research.yaml"
+    ),
+) -> None:
+    """Run M6 differentiating research suite from a YAML config."""
+    from echo_sar_analysis.m6.runner import run_m6_suite
+
+    raw = yaml.safe_load(config.read_text(encoding="utf-8")) or {}
+    run_m6_suite(
+        out_md=Path(raw.get("out_md", "docs/results/M6_RESULTS.md")),
+        out_json=Path(raw.get("out_json", "docs/results/m6_summary.json")),
+        figures_dir=Path(raw.get("figures_dir", "docs/results/figures")),
+        held_out_event=str(raw.get("held_out_event", "Bolivia_demo")),
+        unet_epochs=int(raw.get("unet_epochs", 12)),
+        conformal_alpha=float(raw.get("conformal_alpha", 0.10)),
+        seed=int(raw.get("seed", 42)),
+    )
+    typer.echo(f"M6 suite complete: {raw.get('out_md', 'docs/results/M6_RESULTS.md')}")
 
 
 if __name__ == "__main__":

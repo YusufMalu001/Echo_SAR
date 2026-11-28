@@ -1,0 +1,7 @@
+held_out_event: Bolivia_demo
+unet_epochs: 12
+conformal_alpha: 0.10
+seed: 42
+out_md: docs/results/M6_RESULTS.md
+out_json: docs/results/m6_summary.json
+figures_dir: docs/results/figures
