@@ -86,7 +86,9 @@ def _write_processed_cog(
 class FromScratchNumpyPreprocessor(Preprocessor):
     """Backend C: Explicit NumPy path for already-calibrated GRD chips (e.g., Sen1Floods11)."""
 
-    backend_name = "core_sigma0"
+    backend_name: Literal["sen1floods11_default", "hyp3_rtc", "snap_rtc", "core_sigma0"] = (
+        "core_sigma0"
+    )
 
     def process(
         self,
@@ -202,14 +204,14 @@ class HyP3RTCPreprocessor(Preprocessor):
             source_path = Path(downloaded[0])
 
         delegate = FromScratchNumpyPreprocessor()
-        scene = delegate.process(
+        delegate.backend_name = self.backend_name
+        return delegate.process(
             source_path,
             output_dir,
             speckle_filter=speckle_filter,
             window_size=window_size,
             clip_db_range=clip_db_range,
         )
-        return scene.model_copy(update={"preprocessing_path": self.backend_name})
 
 
 class SNAPGPTPreprocessor(Preprocessor):
@@ -292,11 +294,11 @@ class SNAPGPTPreprocessor(Preprocessor):
 
         subprocess.run(["gpt", str(graph_path)], check=True)
         delegate = FromScratchNumpyPreprocessor()
-        scene = delegate.process(
+        delegate.backend_name = self.backend_name
+        return delegate.process(
             gpt_out,
             output_dir,
             speckle_filter=speckle_filter,
             window_size=window_size,
             clip_db_range=clip_db_range,
         )
-        return scene.model_copy(update={"preprocessing_path": self.backend_name})
