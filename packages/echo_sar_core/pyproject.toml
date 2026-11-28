@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "echo-sar-core"
+version = "0.1.0"
+description = "Core SAR processing and flood extent mapping algorithms for ECHO-SAR."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+]
+
+[project.scripts]
+echo-sar = "echo_sar_core.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,11 @@
+annotated-types==0.8.0
+click==8.1.8
+fastapi==0.165.0
+numpy==2.3.5
+pydantic==2.14.4
+pydantic_core==2.50.5
+PyYAML==6.0.3
+rich==13.9.4
+starlette==1.10.0
+typer==0.29.3
+typing_extensions==4.16.0

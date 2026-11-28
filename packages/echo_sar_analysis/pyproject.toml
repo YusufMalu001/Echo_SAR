@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "echo-sar-analysis"
+version = "0.1.0"
+description = "Experiment orchestration, evaluation metrics, and statistics for ECHO-SAR."
+requires-python = ">=3.11"
+dependencies = [
+    "echo-sar-core>=0.1.0",
+    "numpy>=1.26",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "echo-sar-api"
+version = "0.1.0"
+description = "FastAPI service for ECHO-SAR."
+requires-python = ">=3.11"
+dependencies = [
+    "echo-sar-core>=0.1.0",
+    "fastapi>=0.110",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
