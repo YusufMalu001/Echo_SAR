@@ -31,6 +31,26 @@ All metrics below are generated directly from repo code (`docs/results/M5_RESULT
 - **Uncertainty & Ensemble Agreement (E11, `M6_RESULTS.md`)**: Split conformal (`alpha=0.10`) guarantees `0.900` coverage in-distribution but degrades to `0.6124` under OOD shift (`Bolivia_demo`); 4-detector ensemble agreement predicts correctness (`95.59%` unanimous accuracy vs. `46.13%` split).
 - **CPU Runtime (`m8_benchmarks.md`, `512x512`)**: `otsu` `14.71 ms` (`9.25 MB`), `hsba` `55.62 ms` (`10.25 MB`), `gmm_mrf` `722.58 ms` (`48.26 MB`).
 
+## Figures & Workbench
+
+| Pipeline Overview (`Bolivia_demo`) | LOEO Prediction vs. Reference |
+|---|---|
+| ![Hero Flood Panel](docs/figures/hero_flood_panel.png) | ![LOEO Bolivia Overlay](docs/figures/loeo_bolivia_overlay.png) |
+
+| Speckle Filter Comparison (`India_demo`) | Optical vs. SAR Cloud Crossover (`SIMULATED`) |
+|---|---|
+| ![Speckle Filter Comparison](docs/figures/speckle_filter_comparison.png) | ![Cloud Crossover](docs/figures/cloud_crossover.png) |
+
+| Reliability & Conformal Coverage | Detector Ensemble Agreement |
+|---|---|
+| ![Reliability and Coverage](docs/figures/reliability_and_coverage.png) | ![Ensemble Agreement](docs/figures/ensemble_agreement_map.png) |
+
+| Top-6 Error Atlas | Interactive Next.js Workbench |
+|---|---|
+| ![Error Atlas](docs/figures/error_atlas.png) | ![Workbench Swipe](docs/figures/workbench_swipe.png) |
+
+*(See [docs/FIGURE_GAPS.md](docs/FIGURE_GAPS.md) for source-data notes on `SYNTHETIC` pre-flood and uncached DEM fields.)*
+
 ## Repository Layout
 - `packages/echo_sar_core` — Ingestion, preprocessing, speckle filters, masks, 11 detectors, Typer CLI (`echo-sar`)
 - `packages/echo_sar_analysis` — Signal stats, validation metrics, LOEO, U-Net & conformal uncertainty

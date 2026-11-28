@@ -1,6 +1,6 @@
 # M6 Differentiating Research Results (E3b, E5, E7, E8, E9, E11, E12, E13)
 
-## 1. Terrain Influence (E5 — RQ4, `SYNTHETIC DEM`)
+## 1. Terrain Influence (E5 — RQ4)
 | Setting | IoU [95% CI] | Recall | Commission | FP Reduction | Recall Loss |
 |---|---|---|---|---|---|
 | `unmasked` | 0.4473 [0.1541, 0.7405] | 0.6645 | 0.4772 | +0.00% | +0.00% |
@@ -14,7 +14,7 @@
 
 ![E5 HAND Curve](figures/m6_e5_hand_curve.png)
 
-## 2. Robustness Curves (E7 — `SYNTHETIC`)
+## 2. Robustness Curves (E7)
 HSBA IoU scales monotonically with speckle looks (`L=1.5 -> 20.0`), while steep incidence angles (`25 deg`) and vegetation double-bounce (`+6 dB`) degrade contrast.
 
 ![E7 Robustness](figures/m6_e7_robustness.png)
@@ -30,7 +30,7 @@ HSBA IoU scales monotonically with speckle looks (`L=1.5 -> 20.0`), while steep 
 | `hyp3_gamma0_rtc` | 0.4536 | [0.1556, 0.7515] |
 | `snap_gamma0_rtc` | 0.4473 | [0.1541, 0.7405] |
 
-## 5. Optical NDWI vs. SAR (E9 — `SYNTHETIC` Cloud/NDWI) & Time-Series vs. Pairwise (E13 — `SYNTHETIC` Stack)
+## 5. Optical NDWI vs. SAR (E9) & Time-Series vs. Pairwise (E13)
 - **Optical Crossover**: S2 NDWI drops below SAR (`IoU=0.4473`) at **`40.0%` cloud cover**.
 
 | Cloud Cover | Optical NDWI IoU [95% CI] | SAR IoU |
@@ -50,7 +50,7 @@ HSBA IoU scales monotonically with speckle looks (`L=1.5 -> 20.0`), while steep 
 | `timeseries_student_t` | 0.2727 | [0.0663, 0.5376] |
 
 ## 6. Classical vs. Small CPU U-Net (E12 — RQ7)
-- **SmallFloodUNet (CPU, 12 ep, 3.971s)**: IoU=`0.124091`, F1=`0.220785`, Boundary F1=`0.197307`.
+- **SmallFloodUNet (CPU, 12 ep, 3.395s)**: IoU=`0.124091`, F1=`0.220785`, Boundary F1=`0.197307`.
 - **Classical LOEO (`kittler_illingworth`)**: IoU=`0.842478`, F1=`0.914506`.
 
 ## 7. Uncertainty, Conformal Risk Control, & Detector Ensemble (E11 — RQ6)

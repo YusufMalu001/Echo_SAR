@@ -22,6 +22,7 @@ reproduce:
 	$(CLI) analyze stats --event India_demo
 	$(CLI) validate run --out-parquet /tmp/repro_m5.parquet --out-md /tmp/repro_M5_RESULTS.md --figures-dir /tmp/repro_figs
 	$(CLI) research run --config configs/m6_research.yaml
+	$(PYTHON) scripts/make_figures.py
 	$(PYTHON) -c "from pathlib import Path; assert Path('docs/results/m5_results.parquet').read_bytes() == Path('/tmp/repro_m5.parquet').read_bytes(), 'M5 Parquet mismatch!'; print('Parquet byte-identical reproduction verified.')"
 	$(PYTHON) -m pytest --no-cov -q
 	@echo "=== make reproduce PASSED ==="
