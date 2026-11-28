@@ -15,9 +15,9 @@
 | E4 | `gmm_mrf` | `refined_lee` | False | 0.324 [0.086, 0.621] | 0.308 [0.057, 0.565] | 0.415 | +6760.5% |
 | E4 | `hsba` | `refined_lee` | False | 0.512 [0.218, 0.775] | 0.440 [0.211, 0.605] | 0.607 | +1938.4% |
 | E4 | `kittler_illingworth` | `refined_lee` | False | 0.512 [0.218, 0.775] | 0.440 [0.211, 0.605] | 0.607 | +1938.4% |
-| E5_mask | `otsu` | `refined_lee` | True | 0.447 [0.154, 0.740] | 0.430 [0.168, 0.681] | 0.537 | +4048.8% |
-| E6 | `gamma_glrt_cfar` | `refined_lee` | False | 0.177 [0.019, 0.397] | 0.182 [0.027, 0.361] | 0.249 | +209.0% |
-| E6 | `log_ratio_otsu` | `refined_lee` | False | 0.393 [0.128, 0.650] | 0.338 [0.096, 0.580] | 0.499 | +3992.9% |
+| E5_mask (`PROXY`) | `otsu` | `refined_lee` | True | 0.447 [0.154, 0.740] | 0.430 [0.168, 0.681] | 0.537 | +4048.8% |
+| E6 (`SYNTHETIC pre`) | `gamma_glrt_cfar` | `refined_lee` | False | 0.177 [0.019, 0.397] | 0.182 [0.027, 0.361] | 0.249 | +209.0% |
+| E6 (`SYNTHETIC pre`) | `log_ratio_otsu` | `refined_lee` | False | 0.393 [0.128, 0.650] | 0.338 [0.096, 0.580] | 0.499 | +3992.9% |
 
 ## 2. Paired Wilcoxon Tests vs. `static_db` (Holm-Bonferroni Corrected)
 
