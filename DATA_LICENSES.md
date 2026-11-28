@@ -9,3 +9,4 @@ Every dataset used by ECHO-SAR must be documented here with its license, attribu
 | **ASF HyP3 RTC Products** | NASA ASF DAAC | CC0 1.0 Universal (outputs); BSD-3-Clause (SDK/docs) | Cite ESA Copernicus for underlying Sentinel-1 input | Verified |
 | **Copernicus DEM GLO-30** | ESA / Copernicus (`s3://copernicus-dem-30m`) | Copernicus DEM License (free, open, attribution required) | Attribution to Copernicus DEM; small subset of restricted territories excluded in public GLO-30 | Verified |
 | **JRC Global Surface Water** | EC JRC / Google | Copernicus Open Access Policy | Cite Pekel et al. (*Nature* 2016, `10.1038/nature20584`) and credit `Source: EC JRC/Google` | Verified |
+| **SSDD & HRSID (Ship Benchmarks)** | Zhang et al. / Wei et al. | SSDD: Apache-2.0; HRSID: CC BY 4.0 | Cite `10.3390/rs13183690` / `10.1109/ACCESS.2020.3005861` | Verified |

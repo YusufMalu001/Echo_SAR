@@ -3,7 +3,7 @@
   "info": {
     "title": "ECHO-SAR API",
     "description": "Reproducible Sentinel-1 SAR geospatial analytics and flood mapping API.",
-    "version": "0.1.0"
+    "version": "1.0.0"
   },
   "paths": {
     "/health": {
@@ -603,6 +603,82 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/maritime/detect": {
+      "post": {
+        "summary": "Maritime Detect",
+        "description": "Feature-flagged maritime CFAR ship detection endpoint (SYNTHETIC demo scene).",
+        "operationId": "maritime_detect_maritime_detect_post",
+        "parameters": [
+          {
+            "name": "method",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "two_param_cfar",
+              "title": "Method"
+            }
+          },
+          {
+            "name": "sea_state_roughness",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 5.0,
+              "minimum": 0.2,
+              "default": 1.0,
+              "title": "Sea State Roughness"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Maritime Detect Maritime Detect Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cross-app/detect": {
+      "post": {
+        "summary": "Cross App Detect",
+        "description": "Feature-flagged cross-application burn-scar change detection endpoint.",
+        "operationId": "cross_app_detect_cross_app_detect_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Cross App Detect Cross App Detect Post"
                 }
               }
             }

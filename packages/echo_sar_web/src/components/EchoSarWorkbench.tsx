@@ -80,6 +80,8 @@ export default function EchoSarWorkbench() {
   const [activeMethod, setActiveMethod] = useState("hsba");
   const [job, setJob] = useState<JobRecord | null>(null);
   const [activeRegion, setActiveRegion] = useState<string | null>(null);
+  const [m9Summary, setM9Summary] = useState<string | null>(null);
+  const enableM9 = process.env.NEXT_PUBLIC_FEATURE_M9 !== "0";
 
   useEffect(() => {
     fetch(`${API_BASE}/events`)
@@ -466,6 +468,39 @@ export default function EchoSarWorkbench() {
               <p className="text-xs text-slate-400">Run a detection job to enable exports.</p>
             )}
           </section>
+
+          {enableM9 && (
+            <section className="rounded-lg border border-slate-800 p-4">
+              <h2 className="mb-2 text-sm font-semibold">M9 Extensions (Feature-Flagged)</h2>
+              <div className="flex flex-col gap-2 text-xs">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const r = await fetch(`${API_BASE}/maritime/detect`, { method: "POST" });
+                    setM9Summary(JSON.stringify(await r.json()));
+                  }}
+                  className="rounded border border-slate-700 px-3 py-1.5 hover:bg-slate-800"
+                >
+                  Run Maritime CFAR (SYNTHETIC)
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const r = await fetch(`${API_BASE}/cross-app/detect`, { method: "POST" });
+                    setM9Summary(JSON.stringify(await r.json()));
+                  }}
+                  className="rounded border border-slate-700 px-3 py-1.5 hover:bg-slate-800"
+                >
+                  Run Burn-Scar Change (SYNTHETIC)
+                </button>
+                {m9Summary && (
+                  <pre className="max-h-24 overflow-auto rounded bg-slate-900 p-2 text-[10px] text-slate-300">
+                    {m9Summary}
+                  </pre>
+                )}
+              </div>
+            </section>
+          )}
         </aside>
       </main>
     </div>

@@ -22,9 +22,16 @@ from pydantic import BaseModel, Field
 from echo_sar_api.db import JobStore, submit_background_job
 from echo_sar_api.exports import mask_cog_to_geojson, render_job_pdf_report
 from echo_sar_core import __version__ as core_version
+from echo_sar_core.detect.cross_app import run_cross_app_burn_scar_demo
 from echo_sar_core.detect.detectors import DetectorConfig, DetectorMethod
 from echo_sar_core.detect.runner import run_detector
 from echo_sar_core.ingest.manifest import load_manifest
+from echo_sar_core.maritime.cfar import (
+    ca_cfar,
+    cluster_ship_detections,
+    generate_synthetic_maritime_scene,
+    two_param_cfar,
+)
 from echo_sar_core.preprocess import FromScratchNumpyPreprocessor
 from echo_sar_core.speckle import SpeckleMethod, apply_speckle_filter, db_to_linear, linear_to_db
 
@@ -321,3 +328,36 @@ def render_layer_png(
     buf = io.BytesIO()
     Image.fromarray(img_u8, mode="L").save(buf, format="PNG")
     return Response(content=buf.getvalue(), media_type="image/png")
+
+
+@app.post("/maritime/detect")
+def maritime_detect(
+    method: str = Query(default="two_param_cfar"),
+    sea_state_roughness: float = Query(default=1.0, ge=0.2, le=5.0),
+) -> dict[str, Any]:
+    """Feature-flagged maritime CFAR ship detection endpoint (SYNTHETIC demo scene)."""
+    if os.getenv("ECHO_SAR_FEATURE_MARITIME", "1") != "1":
+        raise HTTPException(status_code=404, detail="Maritime feature flag disabled")
+    scene = generate_synthetic_maritime_scene(sea_state_roughness=sea_state_roughness, seed=42)
+    if method == "ca_cfar":
+        det, score = ca_cfar(scene["intensity"], scene["land_mask"])
+    else:
+        det, score = two_param_cfar(scene["intensity"], scene["land_mask"])
+    ships = cluster_ship_detections(det, score)
+    return {
+        "synthetic": True,
+        "method": method,
+        "n_ships_detected": len(ships),
+        "ships": [
+            {"cy": s.centroid_y, "cx": s.centroid_x, "area_px": s.area_px, "peak": s.peak_score}
+            for s in ships
+        ],
+    }
+
+
+@app.post("/cross-app/detect")
+def cross_app_detect() -> dict[str, Any]:
+    """Feature-flagged cross-application burn-scar change detection endpoint."""
+    if os.getenv("ECHO_SAR_FEATURE_CROSS_APP", "1") != "1":
+        raise HTTPException(status_code=404, detail="Cross-app feature flag disabled")
+    return {"synthetic": True, **run_cross_app_burn_scar_demo(seed=42)}
