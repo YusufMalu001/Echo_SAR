@@ -24,7 +24,7 @@ mypy_path = [
 ]
 
 [[tool.mypy.overrides]]
-module = ["rasterio.*", "asf_search.*", "shapely.*"]
+module = ["rasterio.*", "asf_search.*", "shapely.*", "scipy.*", "hyp3_sdk.*", "matplotlib.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

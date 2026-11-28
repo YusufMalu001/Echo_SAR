@@ -16,7 +16,15 @@ from echo_sar_core.ingest.downloader import download_file, estimate_download_siz
 from echo_sar_core.ingest.manifest import create_manifest, load_manifest, verify_manifest_files
 from echo_sar_core.ingest.sen1floods11 import generate_synthetic_chip
 from echo_sar_core.ingest.validators import validate_raster_tile
+from echo_sar_core.preprocess import (
+    FromScratchNumpyPreprocessor,
+    HyP3RTCPreprocessor,
+    Preprocessor,
+    SNAPGPTPreprocessor,
+)
+from echo_sar_core.qa import compare_backends_e3b, generate_scene_qc_report
 from echo_sar_core.schemas import SceneMetadata, SceneQuery
+from echo_sar_core.speckle import SpeckleMethod
 
 app = typer.Typer(
     name="echo-sar",
@@ -24,7 +32,9 @@ app = typer.Typer(
     no_args_is_help=True,
 )
 ingest_app = typer.Typer(help="Ingest, validate, and manifest Sentinel-1 & benchmark data.")
+preprocess_app = typer.Typer(help="Calibrate, speckle-filter, QC, and compare SAR backends.")
 app.add_typer(ingest_app, name="ingest")
+app.add_typer(preprocess_app, name="preprocess")
 
 
 @app.command()
@@ -195,6 +205,63 @@ def ingest_manifest(
         synthetic_fallback=used_synthetic,
     )
     typer.echo(f"Wrote manifest {out_path} ({len(manifest.assets)} assets).")
+
+
+@preprocess_app.command("run")
+def preprocess_run(
+    input_path: Annotated[Path, typer.Argument(help="Input calibrated S1 GeoTIFF or granule.")],
+    output_dir: Annotated[Path, typer.Option(help="Output directory for ProcessedScene COG.")],
+    backend: Annotated[Literal["numpy", "hyp3", "snap"], typer.Option()] = "numpy",
+    speckle_filter: Annotated[SpeckleMethod, typer.Option()] = "refined_lee",
+    window_size: Annotated[int, typer.Option(min=3, max=15)] = 5,
+) -> None:
+    """Run SAR preprocessing backend and emit a ProcessedScene JSON + COG."""
+    proc: Preprocessor
+    if backend == "numpy":
+        proc = FromScratchNumpyPreprocessor()
+    elif backend == "hyp3":
+        proc = HyP3RTCPreprocessor()
+    else:
+        proc = SNAPGPTPreprocessor()
+
+    try:
+        scene = proc.process(
+            input_path,
+            output_dir,
+            speckle_filter=speckle_filter,
+            window_size=window_size,
+        )
+    except EchoSarError as exc:
+        typer.echo(f"PREPROCESS SKIPPED/FAILED: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+
+    meta_path = output_dir / f"{input_path.stem}_processed_{proc.backend_name}.json"
+    meta_path.write_text(scene.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    typer.echo(f"Processed {scene.cog_path} (ENL={scene.enl_estimate})")
+
+
+@preprocess_app.command("qc")
+def preprocess_qc(
+    processed_cog: Annotated[Path, typer.Argument(help="ProcessedScene 6-band COG path.")],
+    out_dir: Annotated[Path, typer.Option(help="Directory for QC JSON and PNG.")],
+    raw_s1_path: Annotated[Path | None, typer.Option(help="Optional raw S1 GeoTIFF.")] = None,
+) -> None:
+    """Generate per-scene QC report (JSON + PNG)."""
+    json_path, png_path = generate_scene_qc_report(processed_cog, out_dir, raw_s1_path=raw_s1_path)
+    typer.echo(f"QC written: {json_path}, {png_path}")
+
+
+@preprocess_app.command("compare-backends")
+def preprocess_compare_backends(
+    cog_a: Annotated[Path, typer.Argument(help="First processed COG.")],
+    cog_b: Annotated[Path, typer.Argument(help="Second processed COG.")],
+    out_json: Annotated[Path, typer.Option(help="Output E3b comparison JSON.")],
+    label_a: Annotated[str, typer.Option()] = "backend_a",
+    label_b: Annotated[str, typer.Option()] = "backend_b",
+) -> None:
+    """Run E3b backend parity comparison (pixel diff, correlation, JS divergence)."""
+    report = compare_backends_e3b(cog_a, cog_b, out_json, label_a=label_a, label_b=label_b)
+    typer.echo(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":
