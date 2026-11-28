@@ -1,0 +1,49 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    entrypoint: ["uvicorn", "echo_sar_api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    environment:
+      - ECHO_SAR_DATA_DIR=/app/data
+      - ECHO_SAR_MANIFESTS_DIR=/app/manifests
+      - ECHO_SAR_RESULTS_DIR=/app/docs/results
+      - ECHO_SAR_JOBS_DB=/app/data/echo_sar_jobs.db
+      - ECHO_SAR_AUTH_OPTIONAL=1
+    volumes:
+      - ./data:/app/data
+      - ./manifests:/app/manifests
+      - ./docs/results:/app/docs/results
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    entrypoint: ["echo-sar", "status"]
+    environment:
+      - ECHO_SAR_DATA_DIR=/app/data
+      - ECHO_SAR_JOBS_DB=/app/data/echo_sar_jobs.db
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - api
+
+  titiler:
+    image: ghcr.io/developmentseed/titiler:0.18.5
+    ports:
+      - "8080:80"
+    volumes:
+      - ./data:/data:ro
+
+  web:
+    build:
+      context: ./packages/echo_sar_web
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - api

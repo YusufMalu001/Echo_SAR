@@ -2,9 +2,26 @@
   "name": "echo-sar-web",
   "version": "0.1.0",
   "private": true,
-  "description": "Next.js frontend for ECHO-SAR (placeholder for upcoming milestones).",
+  "description": "Next.js + MapLibre GL frontend for ECHO-SAR.",
   "scripts": {
-    "lint": "echo 'echo-sar-web lint placeholder'",
-    "build": "echo 'echo-sar-web build placeholder'"
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "maplibre-gl": "^4.7.1",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.0"
   }
 }

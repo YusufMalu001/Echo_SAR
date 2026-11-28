@@ -20,4 +20,5 @@ starlette==1.10.0
 torch==2.15.0+cpu
 typer==0.29.3
 typing_extensions==4.16.0
+uvicorn==0.55.0
 xarray==2026.9.0
