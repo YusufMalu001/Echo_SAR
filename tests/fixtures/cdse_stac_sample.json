@@ -1,0 +1,27 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "id": "S1A_IW_GRDH_1SDV_20200727T235526_20200727T235551_033647_03E64C_40A3_COG",
+      "bbox": [90.2, 25.5, 92.9, 27.1],
+      "properties": {
+        "datetime": "2020-07-27T23:55:26.306655Z",
+        "constellation": "sentinel-1",
+        "sat:orbit_state": "descending",
+        "sat:relative_orbit": 150,
+        "sar:polarizations": ["VV", "VH"],
+        "sar:instrument_mode": "IW",
+        "view:incidence_angle": 39.16,
+        "sar:pixel_spacing_azimuth": 10.0,
+        "sar:pixel_spacing_range": 10.0,
+        "processing:version": "01.00",
+        "processing:software": {"eometadatatool": "251021130925+dirty"}
+      },
+      "assets": {
+        "Product": {
+          "href": "https://download.dataspace.copernicus.eu/odata/v1/Products(15ea170b)/$value"
+        }
+      }
+    }
+  ]
+}
