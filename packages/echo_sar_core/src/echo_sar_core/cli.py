@@ -33,8 +33,10 @@ app = typer.Typer(
 )
 ingest_app = typer.Typer(help="Ingest, validate, and manifest Sentinel-1 & benchmark data.")
 preprocess_app = typer.Typer(help="Calibrate, speckle-filter, QC, and compare SAR backends.")
+analyze_app = typer.Typer(help="Run statistical signal analysis and experiment reports.")
 app.add_typer(ingest_app, name="ingest")
 app.add_typer(preprocess_app, name="preprocess")
+app.add_typer(analyze_app, name="analyze")
 
 
 @app.command()
@@ -262,6 +264,29 @@ def preprocess_compare_backends(
     """Run E3b backend parity comparison (pixel diff, correlation, JS divergence)."""
     report = compare_backends_e3b(cog_a, cog_b, out_json, label_a=label_a, label_b=label_b)
     typer.echo(json.dumps(report, indent=2))
+
+
+@analyze_app.command("stats")
+def analyze_stats(
+    event: Annotated[str, typer.Option(help="Event name matching manifests/<event>.json.")],
+    manifests_dir: Annotated[Path, typer.Option()] = Path("manifests"),
+    data_dir: Annotated[Path, typer.Option()] = Path("data"),
+    out_md: Annotated[Path, typer.Option()] = Path("docs/results/M3_stats.md"),
+    figures_dir: Annotated[Path, typer.Option()] = Path("docs/results/figures"),
+    seed: Annotated[int, typer.Option()] = 42,
+) -> None:
+    """Run M3 signal statistics and generate docs/results/M3_stats.md with figures."""
+    from echo_sar_analysis.stats.report import generate_m3_stats_report
+
+    summary = generate_m3_stats_report(
+        event,
+        manifest_path=manifests_dir / f"{event}.json",
+        data_dir=data_dir,
+        out_md=out_md,
+        figures_dir=figures_dir,
+        seed=seed,
+    )
+    typer.echo(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
