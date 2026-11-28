@@ -38,10 +38,12 @@ ingest_app = typer.Typer(help="Ingest, validate, and manifest Sentinel-1 & bench
 preprocess_app = typer.Typer(help="Calibrate, speckle-filter, QC, and compare SAR backends.")
 analyze_app = typer.Typer(help="Run statistical signal analysis and experiment reports.")
 detect_app = typer.Typer(help="Run flood/change detection algorithms and parameter sweeps.")
+validate_app = typer.Typer(help="Run M5 validation suite, LOEO, and Parquet results.")
 app.add_typer(ingest_app, name="ingest")
 app.add_typer(preprocess_app, name="preprocess")
 app.add_typer(analyze_app, name="analyze")
 app.add_typer(detect_app, name="detect")
+app.add_typer(validate_app, name="validate")
 
 
 @app.command()
@@ -336,6 +338,29 @@ def detect_sweep(
         configs, post_path, out_dir, pre_path=pre_path, label_path=label_path
     )
     typer.echo(f"Swept {len(results)} methods. Figure: {fig}")
+
+
+@validate_app.command("run")
+def validate_run(
+    out_parquet: Annotated[Path, typer.Option()] = Path("docs/results/m5_results.parquet"),
+    out_md: Annotated[Path, typer.Option()] = Path("docs/results/M5_RESULTS.md"),
+    figures_dir: Annotated[Path, typer.Option()] = Path("docs/results/figures"),
+    held_out: Annotated[str, typer.Option()] = "Bolivia_demo",
+    seed: Annotated[int, typer.Option()] = 42,
+) -> None:
+    """Run M5 validation suite (E1/E2/E4/E5/E6 + LOEO) on ingested demo events."""
+    from echo_sar_analysis.validation.runner import load_demo_event_samples, run_m5_suite
+
+    samples = load_demo_event_samples(seed=seed)
+    summary = run_m5_suite(
+        samples,
+        out_parquet=out_parquet,
+        out_md=out_md,
+        figures_dir=figures_dir,
+        held_out_event=held_out,
+        seed=seed,
+    )
+    typer.echo(json.dumps(summary, indent=2, default=str))
 
 
 if __name__ == "__main__":
