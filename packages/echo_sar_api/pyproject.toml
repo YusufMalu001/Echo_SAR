@@ -8,8 +8,10 @@ version = "0.1.0"
 description = "FastAPI service for ECHO-SAR."
 requires-python = ">=3.11"
 dependencies = [
+    "echo-sar-analysis>=0.1.0",
     "echo-sar-core>=0.1.0",
     "fastapi>=0.110",
+    "uvicorn>=0.30",
 ]
 
 [tool.setuptools.packages.find]
