@@ -53,3 +53,10 @@
 |---|---|---|---|---|
 | Fast-path service (`static_db` + cached DEM connectivity) processes 512×512 chips in `1.32–2.12 s` (`4.85 ms` detection) and replays 3 historic events (`India_demo`, `Bolivia_demo`, `Spain_demo`) within `3.001 h` of S1 acquisition (`100%` within `6h` and before peak, assuming 3.0 h NRT downlink). | `docs/results/M16_SLO_AND_RESULTS.md` | `m16-complete` | `SUPPORTED` | Directly observed in `m16_summary.json` (config `5dcb2bf1cf`) using real CDSE STAC timestamps. |
 | `static_db` Pareto-dominates E36 accuracy–latency (`IoU = 0.5557`, `4.85 ms` mean) over `otsu` (`0.2316`, `8.40 ms`), `kittler_illingworth` (`0.3760`, `15.12 ms`), `hsba` (`0.3760`, `22.48 ms`), and `gmm_mrf` (`0.2452`, `487.04 ms`). | `docs/results/M16_SLO_AND_RESULTS.md` | `m16-complete` | `SUPPORTED` | Directly observed across 30 Sen1Floods11 chips in `m16_summary.json`. |
+
+## M17 Claims (ECHO-C Robustness, Explainability, & Failure Taxonomy)
+
+| Claim | Evidence File | Commit | Status | Reason |
+|---|---|---|---|---|
+| Under ECHO-C (7 corruptions × 5 severities, $N=22$ chips), `gbdt` (`0.4823`) and `static_db` (`0.3954`) retain higher mean IoU than adaptive thresholders (`hsba`/`kittler_illingworth` `0.2805`, `otsu` `0.2752`) and 4-epoch CPU `unet` (`0.0106`). | `docs/results/M17_RESULTS.md` | `m17-complete` | `SUPPORTED` | Directly observed in `m17_summary.json` (config `c3acab00ac`). |
+| Top-200 highest-error Sen1Floods11 chips decompose into `wind_roughened_water` (62.0%), `vegetation` (14.0%), `label_error_near_empty` (11.0%), `registration` (5.5%), `terrain` (3.5%), `shadow_or_nodata` (2.5%), `urban` (1.0%), and `permanent_water` (0.5%). | `docs/results/M17_RESULTS.md` | `m17-complete` | `SUPPORTED` | Directly observed in E40 (`m17_summary.json`). |
