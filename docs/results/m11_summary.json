@@ -1,0 +1,295 @@
+{
+  "config_hash": "bf6b236863",
+  "n_sen1floods11_stratified": 44,
+  "n_urbansarfloods": 5,
+  "e15_missed_area": {
+    "open_flood_water": {
+      "n_events": 13,
+      "mean_missed_fraction": 0.146,
+      "ci_95": [
+        0.1114,
+        0.1834
+      ],
+      "per_event": {
+        "sen1floods11:Bolivia": 0.1405,
+        "sen1floods11:Ghana": 0.0286,
+        "sen1floods11:India": 0.0867,
+        "sen1floods11:Mekong": 0.1021,
+        "sen1floods11:Nigeria": 0.1324,
+        "sen1floods11:Pakistan": 0.1341,
+        "sen1floods11:Paraguay": 0.104,
+        "sen1floods11:Somalia": 0.2662,
+        "sen1floods11:Spain": 0.1886,
+        "sen1floods11:Sri-Lanka": 0.1659,
+        "sen1floods11:USA": 0.1057,
+        "urbansarfloods:20210727_Weihui": 0.2887,
+        "urbansarfloods:20230609_NovaKakhovka": 0.1544
+      }
+    },
+    "flooded_vegetation": {
+      "n_events": 11,
+      "mean_missed_fraction": 0.3133,
+      "ci_95": [
+        0.2172,
+        0.4123
+      ],
+      "per_event": {
+        "sen1floods11:Bolivia": 0.118,
+        "sen1floods11:Ghana": 0.4873,
+        "sen1floods11:India": 0.4197,
+        "sen1floods11:Mekong": 0.1535,
+        "sen1floods11:Nigeria": 0.3276,
+        "sen1floods11:Pakistan": 0.4267,
+        "sen1floods11:Paraguay": 0.127,
+        "sen1floods11:Somalia": 0.3497,
+        "sen1floods11:Spain": 0.179,
+        "sen1floods11:Sri-Lanka": 0.6821,
+        "sen1floods11:USA": 0.1756
+      }
+    },
+    "flooded_urban": {
+      "n_events": 10,
+      "mean_missed_fraction": 0.8398,
+      "ci_95": [
+        0.7067,
+        0.9601
+      ],
+      "per_event": {
+        "sen1floods11:Bolivia": 1.0,
+        "sen1floods11:Ghana": 1.0,
+        "sen1floods11:India": 0.9762,
+        "sen1floods11:Mekong": 0.9249,
+        "sen1floods11:Nigeria": 0.3478,
+        "sen1floods11:Pakistan": 0.9375,
+        "sen1floods11:Spain": 0.7571,
+        "sen1floods11:Sri-Lanka": 0.9313,
+        "sen1floods11:USA": 0.5302,
+        "urbansarfloods:20210727_Weihui": 0.9926
+      }
+    }
+  },
+  "e16_ablation": {
+    "dB_only": {
+      "open_flood_water": {
+        "iou": 0.1517,
+        "f1": 0.2635,
+        "support_px": 118536.0
+      },
+      "flooded_urban": {
+        "iou": 0.0,
+        "f1": 0.0,
+        "support_px": 11524.0
+      },
+      "runtime_s": 2.801
+    },
+    "dB+ratio_diff": {
+      "open_flood_water": {
+        "iou": 0.4361,
+        "f1": 0.6074,
+        "support_px": 118536.0
+      },
+      "flooded_urban": {
+        "iou": 0.0,
+        "f1": 0.0,
+        "support_px": 11524.0
+      },
+      "runtime_s": 3.085
+    },
+    "dB+ratio_diff+texture": {
+      "open_flood_water": {
+        "iou": 0.3901,
+        "f1": 0.5612,
+        "support_px": 118536.0
+      },
+      "flooded_urban": {
+        "iou": 0.0,
+        "f1": 0.0,
+        "support_px": 11524.0
+      },
+      "runtime_s": 2.781
+    },
+    "dB+ratio+tex+context": {
+      "open_flood_water": {
+        "iou": 0.3992,
+        "f1": 0.5706,
+        "support_px": 118536.0
+      },
+      "flooded_urban": {
+        "iou": 0.0,
+        "f1": 0.0,
+        "support_px": 11524.0
+      },
+      "runtime_s": 3.171
+    },
+    "all_with_coherence": {
+      "open_flood_water": {
+        "iou": 0.3793,
+        "f1": 0.55,
+        "support_px": 118536.0
+      },
+      "flooded_urban": {
+        "iou": 0.0,
+        "f1": 0.0,
+        "support_px": 11524.0
+      },
+      "runtime_s": 3.346
+    }
+  },
+  "e16_multiclass_unet": {
+    "open_flood_water": {
+      "iou": 0.0,
+      "f1": 0.0,
+      "support_px": 29578.0
+    },
+    "flooded_urban": {
+      "iou": 0.0,
+      "f1": 0.0,
+      "support_px": 2858.0
+    },
+    "runtime_s": 9.645
+  },
+  "bright_flood_cfar_urban": {
+    "iou": 0.0391,
+    "f1": 0.0753,
+    "support_px": 11524.0
+  },
+  "e17_coherence_value": {
+    "n_coherence_events": 2,
+    "delta_iou_open_flood": -0.0199,
+    "delta_iou_flooded_urban": 0.0,
+    "slc_full_event_size_gb_note": "UrbanSARFloods testing_case_orig SAR+Coherence GeoTIFFs ~6.5-7.4 GB/event; Tier A 512x512 windows ~8 MB/chip",
+    "gbdt_with_coherence_runtime_s": 3.346,
+    "gbdt_without_coherence_runtime_s": 3.171
+  },
+  "e18_stratification": {
+    "worldcover_strata": {
+      "Tree cover (10)": {
+        "iou": 0.5131,
+        "omission_error": 0.3948,
+        "commission_error": 0.2286,
+        "ref_flood_px": 238010.0
+      },
+      "Shrub/Grass (20,30)": {
+        "iou": 0.5313,
+        "omission_error": 0.1977,
+        "commission_error": 0.3886,
+        "ref_flood_px": 580699.0
+      },
+      "Cropland (40)": {
+        "iou": 0.4351,
+        "omission_error": 0.1484,
+        "commission_error": 0.5293,
+        "ref_flood_px": 403407.0
+      },
+      "Built-up (50)": {
+        "iou": 0.0338,
+        "omission_error": 0.799,
+        "commission_error": 0.9609,
+        "ref_flood_px": 4817.0
+      },
+      "Bare/Sparse (60)": {
+        "iou": 0.1996,
+        "omission_error": 0.1587,
+        "commission_error": 0.7926,
+        "ref_flood_px": 23826.0
+      },
+      "Perm. Water (80)": {
+        "iou": 0.886,
+        "omission_error": 0.037,
+        "commission_error": 0.0827,
+        "ref_flood_px": 413467.0
+      },
+      "Wetland/Mangrove (90,95)": {
+        "iou": 0.5845,
+        "omission_error": 0.1384,
+        "commission_error": 0.355,
+        "ref_flood_px": 86892.0
+      }
+    },
+    "orbit_strata": {
+      "DESCENDING": {
+        "iou": 0.6278,
+        "omission_error": 0.1448,
+        "commission_error": 0.2976,
+        "ref_flood_px": 1409575.0
+      },
+      "ASCENDING": {
+        "iou": 0.3235,
+        "omission_error": 0.2926,
+        "commission_error": 0.6266,
+        "ref_flood_px": 348430.0
+      }
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "vh_post_db",
+      "importance_mean": 0.02988,
+      "importance_std": 0.00162
+    },
+    {
+      "feature": "delta_vh_db",
+      "importance_mean": 0.02862,
+      "importance_std": 0.00076
+    },
+    {
+      "feature": "vv_post_db",
+      "importance_mean": 0.02832,
+      "importance_std": 0.00105
+    },
+    {
+      "feature": "delta_vv_db",
+      "importance_mean": 0.01852,
+      "importance_std": 0.0014
+    },
+    {
+      "feature": "coh_post",
+      "importance_mean": 0.00908,
+      "importance_std": 0.00071
+    },
+    {
+      "feature": "coh_pre",
+      "importance_mean": 0.006,
+      "importance_std": 0.00089
+    },
+    {
+      "feature": "local_std_vv",
+      "importance_mean": 0.00236,
+      "importance_std": 0.00092
+    },
+    {
+      "feature": "local_std_vh",
+      "importance_mean": 0.00216,
+      "importance_std": 0.00135
+    },
+    {
+      "feature": "coh_loss",
+      "importance_mean": 0.0012,
+      "importance_std": 0.00063
+    },
+    {
+      "feature": "vh_minus_vv_db",
+      "importance_mean": 0.0005,
+      "importance_std": 0.00064
+    },
+    {
+      "feature": "wc_veg",
+      "importance_mean": 0.0003,
+      "importance_std": 0.00054
+    },
+    {
+      "feature": "dem_m",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "wc_urban",
+      "importance_mean": -8e-05,
+      "importance_std": 0.00027
+    }
+  ],
+  "figures": {
+    "atlas": "docs/figures/m11_what_thresholds_miss_bf6b236863.png",
+    "importance": "docs/figures/m11_feature_importance_bf6b236863.png"
+  }
+}

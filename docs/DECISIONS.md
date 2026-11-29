@@ -32,3 +32,10 @@ Log every non-trivial or ambiguous decision here using the format:
   2. Adopt pooled event-level IoU/F1 as primary, gate chip IoU at `>= 0.5%` positive area (reporting false-alarm $\text{km}^2$ for near-empty chips), archive v1 tables, and use streamable/windowed subsets of `Kuro Siwo` (`CC-BY-4.0`, 24 chips) and `UrbanSARFloods` (`CC-BY-4.0`, 5 windows across 2 events) alongside all 446 `Sen1Floods11` hand-labeled chips.
 - **Choice**: Option 2.
 - **Reason**: Eliminates near-empty chip IoU collapse (`Pakistan_43105`, `0.1036%` positive), avoids multi-GB monolithic archive downloads on Tier A CPU, and provides real multi-class/urban OOD evaluation.
+
+## 2026-11-29 — M11 Tier A Coherence & WorldCover Stratification
+- **Options Considered**:
+  1. Download raw Sentinel-1 SLC archives (~5–8 GB/scene) and run SNAP/HyP3 InSAR jobs on Tier A CPU.
+  2. Use precomputed Sentinel-1 SLC coherence bands (`sar[0..3]`) from `UrbanSARFloods_v1` alongside live `/vsicurl/` ESA WorldCover 10m v200 tiles on 44 stratified Sen1Floods11 chips (4/event × 11 events).
+- **Choice**: Option 2.
+- **Reason**: Aligns with M11's Tier A fallback ("use precomputed products") and keeps full E15–E18 re-runnable in under 1 minute on CPU while documenting exact HyP3/SNAP specifications.
