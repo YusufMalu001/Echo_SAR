@@ -1,0 +1,181 @@
+{
+  "config_hash": "9e11fc3e07",
+  "e32_connectivity_filter": {
+    "mean_fp_reduction_pct": 35.57,
+    "mean_recall_loss_pct": 0.88,
+    "per_event": [
+      {
+        "event": "Bolivia",
+        "iou_raw": 0.782015,
+        "iou_filtered": 0.794662,
+        "fp_reduction_pct": 19.81,
+        "recall_loss_pct": 0.44
+      },
+      {
+        "event": "Ghana",
+        "iou_raw": 0.113598,
+        "iou_filtered": 0.396944,
+        "fp_reduction_pct": 86.45,
+        "recall_loss_pct": 1.94
+      },
+      {
+        "event": "India",
+        "iou_raw": 0.706581,
+        "iou_filtered": 0.762821,
+        "fp_reduction_pct": 39.27,
+        "recall_loss_pct": 0.86
+      },
+      {
+        "event": "Mekong",
+        "iou_raw": 0.839442,
+        "iou_filtered": 0.843072,
+        "fp_reduction_pct": 44.62,
+        "recall_loss_pct": 0.42
+      },
+      {
+        "event": "Nigeria",
+        "iou_raw": 0.61737,
+        "iou_filtered": 0.650932,
+        "fp_reduction_pct": 64.96,
+        "recall_loss_pct": 1.05
+      },
+      {
+        "event": "Pakistan",
+        "iou_raw": 0.297003,
+        "iou_filtered": 0.316033,
+        "fp_reduction_pct": 10.18,
+        "recall_loss_pct": 0.39
+      },
+      {
+        "event": "Paraguay",
+        "iou_raw": 0.51352,
+        "iou_filtered": 0.589946,
+        "fp_reduction_pct": 30.95,
+        "recall_loss_pct": 0.44
+      },
+      {
+        "event": "Somalia",
+        "iou_raw": 0.108087,
+        "iou_filtered": 0.115384,
+        "fp_reduction_pct": 10.62,
+        "recall_loss_pct": 1.76
+      },
+      {
+        "event": "Spain",
+        "iou_raw": 0.491753,
+        "iou_filtered": 0.539269,
+        "fp_reduction_pct": 23.24,
+        "recall_loss_pct": 0.57
+      },
+      {
+        "event": "Sri-Lanka",
+        "iou_raw": 0.592826,
+        "iou_filtered": 0.627108,
+        "fp_reduction_pct": 25.2,
+        "recall_loss_pct": 0.9
+      },
+      {
+        "event": "USA",
+        "iou_raw": 0.265406,
+        "iou_filtered": 0.347388,
+        "fp_reduction_pct": 35.98,
+        "recall_loss_pct": 0.91
+      }
+    ]
+  },
+  "e33_depth_sensitivity": [
+    {
+      "perturbation": "dem_noise_0.0m",
+      "mean_depth_m": 0.1827,
+      "p95_depth_m": 1.2256,
+      "validation_status": "UNVALIDATED"
+    },
+    {
+      "perturbation": "dem_noise_1.0m",
+      "mean_depth_m": 0.4355,
+      "p95_depth_m": 2.396,
+      "validation_status": "UNVALIDATED"
+    },
+    {
+      "perturbation": "dem_noise_2.0m",
+      "mean_depth_m": 0.7542,
+      "p95_depth_m": 4.2445,
+      "validation_status": "UNVALIDATED"
+    },
+    {
+      "perturbation": "dem_noise_5.0m",
+      "mean_depth_m": 1.6659,
+      "p95_depth_m": 9.8156,
+      "validation_status": "UNVALIDATED"
+    },
+    {
+      "perturbation": "dem_90m_res",
+      "mean_depth_m": 0.2009,
+      "p95_depth_m": 1.3759,
+      "validation_status": "UNVALIDATED"
+    }
+  ],
+  "e34_india_assam_impact": {
+    "reference_strength": "STRONG (Sen1Floods11 LabelHand)",
+    "flooded_area_km2": {
+      "mean": 3.624,
+      "min": 0.3,
+      "max": 6.737
+    },
+    "exposed_population": {
+      "mean": 2089.133,
+      "min": 187.0,
+      "max": 3852.5
+    },
+    "flooded_cropland_km2": {
+      "mean": 2.51,
+      "min": 0.073,
+      "max": 4.876
+    },
+    "flooded_builtup_km2": {
+      "mean": 0.005,
+      "min": 0.0,
+      "max": 0.015
+    },
+    "mean_depth_m": {
+      "mean": 0.066,
+      "min": 0.004,
+      "max": 0.111
+    }
+  },
+  "e34_india_bihar_impact": {
+    "reference_strength": "WEAK (CDSE S1 verified; no public agency vector)",
+    "flooded_area_km2": {
+      "mean": 22.305,
+      "min": 19.538,
+      "max": 24.891
+    },
+    "exposed_population": {
+      "mean": 42140.933,
+      "min": 36788.4,
+      "max": 47127.7
+    },
+    "flooded_cropland_km2": {
+      "mean": 12.698,
+      "min": 12.601,
+      "max": 12.756
+    },
+    "flooded_builtup_km2": {
+      "mean": 1.786,
+      "min": 1.441,
+      "max": 1.999
+    },
+    "mean_depth_m": {
+      "mean": 2.265,
+      "min": 0.989,
+      "max": 3.816
+    }
+  },
+  "artifacts": {
+    "assam_pdf": "docs/results/impact_reports/India_Assam_impact.pdf",
+    "assam_gpkg": "docs/results/impact_reports/India_Assam_impact.gpkg",
+    "bihar_pdf": "docs/results/impact_reports/India_Bihar_impact.pdf",
+    "bihar_gpkg": "docs/results/impact_reports/India_Bihar_impact.gpkg",
+    "figure": "docs/figures/m15_connectivity_and_depth_sens_9e11fc3e07.png"
+  }
+}

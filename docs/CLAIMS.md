@@ -39,3 +39,10 @@
 |---|---|---|---|---|
 | On 11-event Sen1Floods11 LOEO ($\alpha=0.10$), $K=2$ chip target-event recalibration achieves `0.9102 [0.8786, 0.9385]` coverage; Weighted CP achieves `0.8987` on Sen1Floods11 and `0.9323` on Kuro Siwo OOD (vs `0.8768` Split), but drops to `0.8112` on UrbanSARFloods under concept shift. | `docs/results/M14_RESULTS.md` | `m14-complete` | `SUPPORTED` | Directly observed in `m14_summary.json` (config `a4bde883a7`). |
 | Source-calibrated CRC (target recall `0.90`) achieves `0.8974` mean unseen-event recall but violates `FNR <= 0.10` on `54.55%` (6/11) of individual events; `ensemble_disagreement` achieves lowest selective-prediction AURC (`0.1019` vs `0.1335`); active learning beats random at $K=5, 10, 20$ (`+0.0308` to `+0.1086` IoU). | `docs/results/M14_RESULTS.md` | `m14-complete` | `SUPPORTED` | Directly observed in E29, E30, E31 (`m14_summary.json`). |
+
+## M15 Claims (Hydrology, FwDET Depth, Exposure, & India Case Study)
+
+| Claim | Evidence File | Commit | Status | Reason |
+|---|---|---|---|---|
+| Hydrologic connectivity filtering reduces false positives by `35.57%` on average across 11 Sen1Floods11 events with `0.88%` mean recall loss (`< 2%` on every event), improving pooled IoU on 11/11 events. | `docs/results/M15_RESULTS.md` | `m15-complete` | `SUPPORTED` | Directly observed in E32 (`m15_summary.json`, config `9e11fc3e07`). |
+| FwDET depth (`UNVALIDATED`) on `India_Assam` shifts from `0.1827 m` (`0m` noise) to `1.6659 m` (`5m` DEM noise); ensemble-propagated impact estimates yield `2,089 [187, 3,853]` exposed people in `India_Assam` (`STRONG` ref) and `42,141 [36,788, 47,128]` in `India_Bihar` (`WEAK` ref). | `docs/results/M15_RESULTS.md` | `m15-complete` | `SUPPORTED` | Directly observed in E33 & E34 (`m15_summary.json`) with automated PDF + `.gpkg` artifacts. |
