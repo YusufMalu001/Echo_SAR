@@ -1,0 +1,101 @@
+[
+  {
+    "submission": "static_db+none",
+    "family": "Classical",
+    "sen1floods11_event_iou": 0.5021,
+    "sen1floods11_event_f1": 0.6419,
+    "boundary_f1_2px": 0.3768,
+    "echo_c_mean_iou": 0.3954,
+    "status": "EVALUATED"
+  },
+  {
+    "submission": "otsu+none",
+    "family": "Classical",
+    "sen1floods11_event_iou": 0.2742,
+    "sen1floods11_event_f1": 0.4104,
+    "boundary_f1_2px": 0.2727,
+    "echo_c_mean_iou": 0.2752,
+    "status": "EVALUATED"
+  },
+  {
+    "submission": "otsu+refined_lee",
+    "family": "Classical",
+    "sen1floods11_event_iou": 0.2722,
+    "sen1floods11_event_f1": 0.4078,
+    "boundary_f1_2px": 0.2908,
+    "echo_c_mean_iou": 0.2752,
+    "status": "EVALUATED"
+  },
+  {
+    "submission": "otsu+gamma_map",
+    "family": "Classical",
+    "sen1floods11_event_iou": 0.2598,
+    "sen1floods11_event_f1": 0.3907,
+    "boundary_f1_2px": 0.2978,
+    "echo_c_mean_iou": 0.2752,
+    "status": "EVALUATED"
+  },
+  {
+    "submission": "kittler_illingworth+gamma_map",
+    "family": "Classical",
+    "sen1floods11_event_iou": 0.3521,
+    "sen1floods11_event_f1": 0.4901,
+    "boundary_f1_2px": 0.3469,
+    "echo_c_mean_iou": 0.2805,
+    "status": "EVALUATED"
+  },
+  {
+    "submission": "hsba+refined_lee",
+    "family": "Classical",
+    "sen1floods11_event_iou": 0.3409,
+    "sen1floods11_event_f1": 0.4804,
+    "boundary_f1_2px": 0.3477,
+    "echo_c_mean_iou": 0.2805,
+    "status": "EVALUATED"
+  },
+  {
+    "submission": "hsba+refined_lee+terrain",
+    "family": "Classical",
+    "sen1floods11_event_iou": 0.2313,
+    "sen1floods11_event_f1": 0.3474,
+    "boundary_f1_2px": 0.3054,
+    "echo_c_mean_iou": 0.2805,
+    "status": "EVALUATED"
+  },
+  {
+    "submission": "GBDT (13 physics features, M11)",
+    "family": "Tree (GBDT)",
+    "sen1floods11_event_iou": "OOD/Multi-class (UsF Open=0.3793)",
+    "sen1floods11_event_f1": "UsF Open=0.5500",
+    "boundary_f1_2px": "N/A",
+    "echo_c_mean_iou": 0.4823,
+    "status": "EVALUATED"
+  },
+  {
+    "submission": "MultiClassFloodUNet (13 ch, Tier A CPU, M11)",
+    "family": "CNN",
+    "sen1floods11_event_iou": "OOD/Multi-class (UsF=0.0000)",
+    "sen1floods11_event_f1": "0.0000",
+    "boundary_f1_2px": "N/A",
+    "echo_c_mean_iou": 0.0106,
+    "status": "EVALUATED (Tier A)"
+  },
+  {
+    "submission": "Temporal HMM / BOCPD (M12)",
+    "family": "Temporal",
+    "sen1floods11_event_iou": "PENDING",
+    "sen1floods11_event_f1": "PENDING",
+    "boundary_f1_2px": "PENDING",
+    "echo_c_mean_iou": "PENDING",
+    "status": "PENDING"
+  },
+  {
+    "submission": "Geospatial Foundation Models (M13, Tier B GPU)",
+    "family": "Foundation Model",
+    "sen1floods11_event_iou": "PENDING",
+    "sen1floods11_event_f1": "PENDING",
+    "boundary_f1_2px": "PENDING",
+    "echo_c_mean_iou": "PENDING",
+    "status": "PENDING (Tier B)"
+  }
+]

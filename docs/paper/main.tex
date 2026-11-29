@@ -1,0 +1,22 @@
+\documentclass[twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\title{ECHO-SAR v2.0.0: Event-Level SAR Flood Evaluation, Physics-Aware Multi-Class Detection, and Shift-Robust Uncertainty}
+\author{Yusuf Malu Bhai Wala}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We present ECHO-SAR v2.0.0 and ECHO-Bench, a reproducible Sentinel-1 flood mapping platform addressing chip-level leakage, near-empty IoU collapse, double-bounce/urban flood omission, and conformal coverage breakdown under cross-event shift. Across 446 Sen1Floods11 hand-labeled chips (11 events) and two OOD benchmarks (Kuro Siwo, UrbanSARFloods), pooled event-level evaluation reverses small-demo rankings: fixed \texttt{static\_db} ($\text{IoU}=0.5021$) outperforms adaptive bimodal thresholders ($0.2313\text{--}0.3521$, $p_{\text{Holm}}<0.01$) because $24.9\%$ of chips are near-empty ($<0.5\%$ flood). Open-water thresholding misses $31.33\%$ of flooded vegetation and $83.98\%$ of flooded urban areas. Two-chip target-event conformal recalibration restores coverage to $0.9102$, hydrologic connectivity filtering cuts false positives by $35.57\%$ ($0.88\%$ recall loss), and fast-path service replay completes in $1.32\text{--}2.12\,\text{s}$/chip.
+\end{abstract}
+\section{Introduction and Related Work}
+Prior SAR flood benchmarks include Sen1Floods11 (Bonafilia et al., 2020), Kuro Siwo (Bountos et al., 2024), and UrbanSARFloods (Zhao et al., 2024). Conformal methods under shift include Weighted CP (Tibshirani et al., 2019), ACI (Gibbs \& Cand\`es, 2021), and CRC (Angelopoulos et al., 2024).
+\section{Metric Policy, Data, and Methods}
+Under our v2 policy, pooled event-level IoU/F1 is primary, chip IoU is gated at $\ge 0.5\%$ positive area (reporting false-alarm $\text{km}^2$ otherwise), and Boundary F1 is evaluated at $1,2,3,5\,\text{px}$.
+\section{Key Results}
+All quantitative tables, ablations, India Assam/Bihar impact ranges, ECHO-C robustness curves, and top-200 failure taxonomy distributions are generated reproducibly via \texttt{make reproduce-v2} and archived in \texttt{docs/results/}.
+\section{Ethics and Reproducibility}
+Depth outputs (FwDET) remain \texttt{UNVALIDATED}; weak and hand labels are never pooled. Full code, manifests, and Docker definitions are released under \texttt{v2.0.0}.
+\end{document}

@@ -1,7 +1,6 @@
-# ECHO-SAR 3-Minute Demo Recording Script
+# ECHO-SAR v2.0.0 — 3-Minute Demo Script
 
-- **0:00–0:30**: Run `docker compose up` and open `http://localhost:3000`. Show the 5 ingested global flood events (`India_demo`, `Pakistan_demo`, `Bolivia_demo`, `Ghana_demo`, `Spain_demo`).
-- **0:30–1:15**: Select `India_demo`, switch between `VH`, `VV`, and `VH/VV`, toggle `Refined Lee (5x5)` vs `Unfiltered` in the swipe slider, and inspect metadata.
-- **1:15–2:00**: Select 4 algorithms in the Comparison Panel (`otsu`, `hsba`, `gmm_mrf`, `log_ratio_otsu`) to view scene-level IoU/F1/Boundary F1; click "Review Uncertain Areas".
-- **2:00–2:45**: Click **Run Detection** (`hsba`), watch live SSE progress (`QUEUED -> RUNNING -> SUCCEEDED`), and download GeoJSON polygons, GeoTIFF mask, and PDF technical report.
-- **2:45–3:00**: Show `make reproduce` passing in terminal with byte-identical Parquet verification.
+1. **[0:00–0:45] Reproducibility & ECHO-Bench**: Run `make reproduce-v2` to regenerate `benchmarks/echo_bench/LEADERBOARD.md`, `docs/paper/REPORT.pdf`, and verify all 87+ tests pass.
+2. **[0:45–1:30] Interactive Workbench & Impact**: Launch `docker compose up --build`, open `http://localhost:3000`, inspect `India_demo` / `Bolivia_demo` overlays, and open `docs/results/impact_reports/India_Assam_impact.pdf` + `.gpkg` showing ensemble uncertainty bars.
+3. **[1:30–2:15] Operational Replay**: Run `docker compose --profile replay run --rm replay` (or `POST /service/replay`) to replay `India_demo`, `Bolivia_demo`, and `Spain_demo` in `1.32–2.12 s`/chip (`3.001 h` from S1 acquisition).
+4. **[2:15–3:00] Stress-Test with `echo-c`**: Run `python -c "from echo_c import apply_sar_corruption; ..."` to demonstrate how `speckle_enl`, `striping`, and `partial_nodata` degrade detectors across severities 1–5.

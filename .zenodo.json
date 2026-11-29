@@ -1,0 +1,20 @@
+{
+  "title": "ECHO-SAR v2.0.0: Event-Level Sentinel-1 SAR Flood Analytics & ECHO-Bench",
+  "upload_type": "software",
+  "description": "Reproducible Sentinel-1 SAR flood mapping platform with event-level benchmarking (ECHO-Bench), corruption stress-testing (ECHO-C), shift-robust conformal uncertainty, hydrologic impact modeling, and operational service replay.",
+  "creators": [
+    {
+      "name": "Yusuf Malu Bhai Wala"
+    }
+  ],
+  "license": "MIT",
+  "version": "2.0.0",
+  "keywords": [
+    "Sentinel-1",
+    "SAR",
+    "flood mapping",
+    "conformal prediction",
+    "benchmark",
+    "remote sensing"
+  ]
+}

@@ -1,7 +1,7 @@
 PYTHON ?= .venv/bin/python
 CLI ?= .venv/bin/echo-sar
 
-.PHONY: test lint typecheck reproduce benchmark clean-results
+.PHONY: test lint typecheck reproduce reproduce-v2 benchmark clean-results
 
 lint:
 	ruff check .
@@ -26,3 +26,10 @@ reproduce:
 	$(PYTHON) -c "from pathlib import Path; assert Path('docs/results/m5_results.parquet').read_bytes() == Path('/tmp/repro_m5.parquet').read_bytes(), 'M5 Parquet mismatch!'; print('Parquet byte-identical reproduction verified.')"
 	$(PYTHON) -m pytest --no-cov -q
 	@echo "=== make reproduce PASSED ==="
+
+reproduce-v2:
+	@echo "=== ECHO-SAR v2.0.0 Reproducible Verification ==="
+	$(PYTHON) -m benchmarks.echo_bench.leaderboard
+	$(PYTHON) scripts/build_paper_pdf.py
+	$(PYTHON) -m pytest --no-cov -q
+	@echo "=== make reproduce-v2 PASSED ==="

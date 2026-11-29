@@ -1,0 +1,31 @@
+{
+  "benchmark_version": "2.0.0",
+  "metric_policy": "docs/results/METRIC_POLICY_v2.md",
+  "in_distribution_loeo": {
+    "dataset": "sen1floods11_hand",
+    "n_chips": 446,
+    "events": [
+      "Bolivia",
+      "Ghana",
+      "India",
+      "Mekong",
+      "Nigeria",
+      "Pakistan",
+      "Paraguay",
+      "Somalia",
+      "Spain",
+      "Sri-Lanka",
+      "USA"
+    ]
+  },
+  "external_ood": {
+    "kuro_siwo": {
+      "n_chips": 24,
+      "license": "CC-BY-4.0"
+    },
+    "urbansarfloods": {
+      "n_chips": 5,
+      "license": "CC-BY-4.0"
+    }
+  }
+}
