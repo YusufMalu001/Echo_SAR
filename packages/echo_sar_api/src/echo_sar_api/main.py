@@ -361,3 +361,44 @@ def cross_app_detect() -> dict[str, Any]:
     if os.getenv("ECHO_SAR_FEATURE_CROSS_APP", "1") != "1":
         raise HTTPException(status_code=404, detail="Cross-app feature flag disabled")
     return {"synthetic": True, **run_cross_app_burn_scar_demo(seed=42)}
+
+
+class TriggerRequest(BaseModel):
+    event_id: str
+    trigger_type: str = "rainfall"
+    observed_value: float = 120.0
+    threshold: float = 100.0
+    bbox: tuple[float, float, float, float] = (92.49, 26.17, 92.54, 26.22)
+
+
+@app.post("/service/trigger")
+def service_trigger(req: TriggerRequest) -> dict[str, Any]:
+    """Evaluate a pluggable flood trigger and return opened event record or non-trigger status."""
+    from echo_sar_core.service.pipeline import GaugeAlertTrigger, ManualAOITrigger, RainfallExceedanceTrigger
+
+    if req.trigger_type == "gauge":
+        rec = GaugeAlertTrigger(
+            event_id=req.event_id, bbox=req.bbox, stage_m=req.observed_value, danger_level_m=req.threshold
+        ).evaluate()
+    elif req.trigger_type == "manual":
+        rec = ManualAOITrigger(
+            event_id=req.event_id,
+            bbox=req.bbox,
+            triggered_at="2026-11-29T00:00:00Z",
+            peak_at="2026-11-29T18:00:00Z",
+        ).evaluate()
+    else:
+        rec = RainfallExceedanceTrigger(
+            event_id=req.event_id, bbox=req.bbox, observed_rain_mm=req.observed_value, threshold_mm=req.threshold
+        ).evaluate()
+    if rec is None:
+        return {"triggered": False, "event_id": req.event_id}
+    return {"triggered": True, "event_id": rec.event_id, "source": rec.source, "bbox": list(rec.bbox)}
+
+
+@app.post("/service/replay")
+def service_replay() -> dict[str, Any]:
+    """Run the 3-event historic replay harness through the fast path."""
+    from echo_sar_analysis.m16.replay import run_replay_harness
+
+    return run_replay_harness(data_dir=DATA_DIR)

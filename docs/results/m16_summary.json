@@ -1,0 +1,114 @@
+{
+  "config_hash": "5dcb2bf1cf",
+  "e35_e37_replay": {
+    "n_events": 3,
+    "within_6h_frac": 1.0,
+    "within_12h_frac": 1.0,
+    "within_24h_frac": 1.0,
+    "before_peak_frac": 1.0,
+    "events": [
+      {
+        "event_id": "India_demo",
+        "fast_method": "static_db",
+        "pair_matched": true,
+        "flooded_area_km2": 3.8371,
+        "confidence": 0.7832,
+        "stage_ms": {
+          "trigger": 0.01,
+          "stac_watch": 0.01,
+          "data_load": 27.49,
+          "detect": 10.01,
+          "hydrology_post": 1917.99,
+          "alert": 0.05
+        },
+        "processing_total_s": 1.9556,
+        "trigger_to_map_h": 20.781,
+        "acq_to_map_h": 3.001,
+        "published_before_peak": true,
+        "within_6h": true,
+        "within_12h": true,
+        "within_24h": true,
+        "webhook_url": "http://localhost:3000/events/India_demo"
+      },
+      {
+        "event_id": "Bolivia_demo",
+        "fast_method": "static_db",
+        "pair_matched": true,
+        "flooded_area_km2": 17.2329,
+        "confidence": 0.8882,
+        "stage_ms": {
+          "trigger": 0.02,
+          "stac_watch": 0.02,
+          "data_load": 17.13,
+          "detect": 11.37,
+          "hydrology_post": 1295.9,
+          "alert": 0.03
+        },
+        "processing_total_s": 1.3245,
+        "trigger_to_map_h": 12.839,
+        "acq_to_map_h": 3.0,
+        "published_before_peak": true,
+        "within_6h": true,
+        "within_12h": true,
+        "within_24h": true,
+        "webhook_url": "http://localhost:3000/events/Bolivia_demo"
+      },
+      {
+        "event_id": "Spain_demo",
+        "fast_method": "static_db",
+        "pair_matched": true,
+        "flooded_area_km2": 4.2362,
+        "confidence": 0.774,
+        "stage_ms": {
+          "trigger": 0.01,
+          "stac_watch": 0.01,
+          "data_load": 12.59,
+          "detect": 5.98,
+          "hydrology_post": 2100.84,
+          "alert": 0.04
+        },
+        "processing_total_s": 2.1195,
+        "trigger_to_map_h": 9.029,
+        "acq_to_map_h": 3.001,
+        "published_before_peak": true,
+        "within_6h": true,
+        "within_12h": true,
+        "within_24h": true,
+        "webhook_url": "http://localhost:3000/events/Spain_demo"
+      }
+    ]
+  },
+  "e36_accuracy_latency": [
+    {
+      "method": "static_db",
+      "pooled_iou": 0.5557,
+      "mean_latency_ms": 4.85,
+      "p95_latency_ms": 6.02
+    },
+    {
+      "method": "otsu",
+      "pooled_iou": 0.2316,
+      "mean_latency_ms": 8.4,
+      "p95_latency_ms": 10.52
+    },
+    {
+      "method": "kittler_illingworth",
+      "pooled_iou": 0.376,
+      "mean_latency_ms": 15.12,
+      "p95_latency_ms": 17.96
+    },
+    {
+      "method": "hsba",
+      "pooled_iou": 0.376,
+      "mean_latency_ms": 22.48,
+      "p95_latency_ms": 33.15
+    },
+    {
+      "method": "gmm_mrf",
+      "pooled_iou": 0.2452,
+      "mean_latency_ms": 487.04,
+      "p95_latency_ms": 746.33
+    }
+  ],
+  "figure": "docs/figures/m16_accuracy_latency_pareto_5dcb2bf1cf.png"
+}

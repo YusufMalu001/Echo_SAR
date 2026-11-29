@@ -46,3 +46,10 @@
 |---|---|---|---|---|
 | Hydrologic connectivity filtering reduces false positives by `35.57%` on average across 11 Sen1Floods11 events with `0.88%` mean recall loss (`< 2%` on every event), improving pooled IoU on 11/11 events. | `docs/results/M15_RESULTS.md` | `m15-complete` | `SUPPORTED` | Directly observed in E32 (`m15_summary.json`, config `9e11fc3e07`). |
 | FwDET depth (`UNVALIDATED`) on `India_Assam` shifts from `0.1827 m` (`0m` noise) to `1.6659 m` (`5m` DEM noise); ensemble-propagated impact estimates yield `2,089 [187, 3,853]` exposed people in `India_Assam` (`STRONG` ref) and `42,141 [36,788, 47,128]` in `India_Bihar` (`WEAK` ref). | `docs/results/M15_RESULTS.md` | `m15-complete` | `SUPPORTED` | Directly observed in E33 & E34 (`m15_summary.json`) with automated PDF + `.gpkg` artifacts. |
+
+## M16 Claims (Operational Service, Replay Harness, & SLOs)
+
+| Claim | Evidence File | Commit | Status | Reason |
+|---|---|---|---|---|
+| Fast-path service (`static_db` + cached DEM connectivity) processes 512×512 chips in `1.32–2.12 s` (`4.85 ms` detection) and replays 3 historic events (`India_demo`, `Bolivia_demo`, `Spain_demo`) within `3.001 h` of S1 acquisition (`100%` within `6h` and before peak, assuming 3.0 h NRT downlink). | `docs/results/M16_SLO_AND_RESULTS.md` | `m16-complete` | `SUPPORTED` | Directly observed in `m16_summary.json` (config `5dcb2bf1cf`) using real CDSE STAC timestamps. |
+| `static_db` Pareto-dominates E36 accuracy–latency (`IoU = 0.5557`, `4.85 ms` mean) over `otsu` (`0.2316`, `8.40 ms`), `kittler_illingworth` (`0.3760`, `15.12 ms`), `hsba` (`0.3760`, `22.48 ms`), and `gmm_mrf` (`0.2452`, `487.04 ms`). | `docs/results/M16_SLO_AND_RESULTS.md` | `m16-complete` | `SUPPORTED` | Directly observed across 30 Sen1Floods11 chips in `m16_summary.json`. |

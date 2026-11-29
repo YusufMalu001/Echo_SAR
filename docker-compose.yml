@@ -47,3 +47,16 @@ services:
       - NEXT_PUBLIC_API_URL=http://localhost:8000
     depends_on:
       - api
+
+  replay:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["replay"]
+    entrypoint: ["python", "-c", "import json; from echo_sar_analysis.m16.replay import run_replay_harness; print(json.dumps(run_replay_harness(), indent=2))"]
+    environment:
+      - ECHO_SAR_DATA_DIR=/app/data
+      - ECHO_SAR_RESULTS_DIR=/app/docs/results
+    volumes:
+      - ./data:/app/data
+      - ./docs/results:/app/docs/results
