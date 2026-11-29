@@ -11,6 +11,8 @@ from numpy.typing import NDArray
 from echo_sar_analysis.validation.metrics import compute_scene_metrics
 from echo_sar_core.detect.detectors import DetectorConfig, DetectorMethod, build_detector
 from echo_sar_core.detect.postprocess import postprocess_flood_mask
+from echo_sar_core.errors import MissingTerrainLayerError
+from echo_sar_core.masks import compute_hand_mask, compute_slope_mask
 from echo_sar_core.speckle import apply_speckle_filter, db_to_linear, linear_to_db
 
 FloatArray = NDArray[np.float32]
@@ -27,6 +29,9 @@ class EventSample:
     label_raw: NDArray[np.int_]
     pre_vv_db: FloatArray | None = None
     pre_vh_db: FloatArray | None = None
+    dem: FloatArray | None = None
+    jrc_water: NDArray[np.int_] | None = None
+    chip_id: str | None = None
 
 
 def evaluate_config_on_sample(
@@ -36,8 +41,14 @@ def evaluate_config_on_sample(
     speckle_filter: str = "none",
     window_size: int = 5,
     hand_mask: BoolArray | None = None,
+    require_terrain_layers: bool = False,
 ) -> tuple[BoolArray, dict[str, float]]:
     """Run speckle filter + detector + postprocess on one EventSample and score it."""
+    if require_terrain_layers and (sample.dem is None or sample.jrc_water is None):
+        raise MissingTerrainLayerError(
+            f"Missing required terrain layers (dem/jrc_water) for event '{sample.event}'",
+            "Cache CopernicusDEM.tif and JRCWaterHand.tif before running terrain-masked evaluation.",
+        )
     valid = (sample.label_raw != -1) & np.isfinite(sample.vv_db) & np.isfinite(sample.vh_db)
 
     if speckle_filter != "none":
@@ -59,12 +70,20 @@ def evaluate_config_on_sample(
         pre_vv_db=sample.pre_vv_db,
         pre_vh_db=sample.pre_vh_db,
     )
+    effective_hand_mask = hand_mask
+    if require_terrain_layers and effective_hand_mask is None:
+        assert sample.dem is not None and sample.jrc_water is not None
+        slope_excl = compute_slope_mask(sample.dem, pixel_size_m=10.0, max_slope_deg=15.0).mask
+        hand_keep = compute_hand_mask(sample.dem, max_hand_m=15.0).mask
+        jrc_perm = sample.jrc_water == 1
+        effective_hand_mask = hand_keep & (~slope_excl) & (~jrc_perm)
+
     clean_mask, _ = postprocess_flood_mask(
         out.mask,
         morph_kernel_size=cfg.morph_kernel_size,
         min_mapping_unit_px=cfg.min_mapping_unit_px,
         fill_holes=cfg.fill_holes,
-        hand_mask=hand_mask,
+        hand_mask=effective_hand_mask,
     )
     metrics = compute_scene_metrics(clean_mask, sample.label_raw)
     return clean_mask, metrics

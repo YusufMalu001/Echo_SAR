@@ -38,3 +38,7 @@ class IncompatiblePairError(EchoSarError):
 
 class CatalogOfflineError(EchoSarError):
     """Raised when a catalog query fails and no offline fixture is available."""
+
+
+class MissingTerrainLayerError(EchoSarError):
+    """Raised when a terrain-masked evaluation runs without required DEM/HAND/JRC layers."""

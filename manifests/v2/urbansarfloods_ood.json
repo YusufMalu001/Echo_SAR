@@ -1,0 +1,116 @@
+{
+  "dataset": "urbansarfloods",
+  "source": "https://huggingface.co/datasets/S1Floodbenchmark/UrbanSARFloods_v1/resolve/main/testing_case_orig",
+  "license": "CC-BY-4.0",
+  "generated_at": "2026-11-29T05:19:23.696678+00:00",
+  "sampling_seed": 42,
+  "n_chips": 5,
+  "records": [
+    {
+      "dataset": "urbansarfloods",
+      "event": "20210727_Weihui",
+      "chip_id": "20210727_Weihui_y6399_x8165",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/urbansarfloods_ood/20210727_Weihui_y6399_x8165.npz",
+      "sha256": "c2f4146c17df9a6159d5ce0c31c54e4669089b3ac6d60d38781004b851a7f008",
+      "window": [
+        8165,
+        6399,
+        512,
+        512
+      ],
+      "gt_unique_values": [
+        0,
+        1,
+        2
+      ],
+      "pos_fraction": 0.331188
+    },
+    {
+      "dataset": "urbansarfloods",
+      "event": "20210727_Weihui",
+      "chip_id": "20210727_Weihui_y8418_x14475",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/urbansarfloods_ood/20210727_Weihui_y8418_x14475.npz",
+      "sha256": "f67091cc5a4e59a25012d6f37cb71dcead382bf0287471a3d6bbdcf5f07b589a",
+      "window": [
+        14475,
+        8418,
+        512,
+        512
+      ],
+      "gt_unique_values": [
+        0,
+        2
+      ],
+      "pos_fraction": 0.018055
+    },
+    {
+      "dataset": "urbansarfloods",
+      "event": "20210727_Weihui",
+      "chip_id": "20210727_Weihui_y8632_x14016",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/urbansarfloods_ood/20210727_Weihui_y8632_x14016.npz",
+      "sha256": "98763894e29d55640ffbeb14fae24c1f23b0368e58e1be0c615b00b083c33ee0",
+      "window": [
+        14016,
+        8632,
+        512,
+        512
+      ],
+      "gt_unique_values": [
+        0,
+        2
+      ],
+      "pos_fraction": 0.008038
+    },
+    {
+      "dataset": "urbansarfloods",
+      "event": "20230609_NovaKakhovka",
+      "chip_id": "20230609_NovaKakhovka_y1079_x12247",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/urbansarfloods_ood/20230609_NovaKakhovka_y1079_x12247.npz",
+      "sha256": "c8127861f900d099004c864fbf44a520fd7f633a41e9ff1d3bb7fb1fac3ff62b",
+      "window": [
+        12247,
+        1079,
+        512,
+        512
+      ],
+      "gt_unique_values": [
+        0,
+        1
+      ],
+      "pos_fraction": 0.006134
+    },
+    {
+      "dataset": "urbansarfloods",
+      "event": "20230609_NovaKakhovka",
+      "chip_id": "20230609_NovaKakhovka_y5276_x5018",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/urbansarfloods_ood/20230609_NovaKakhovka_y5276_x5018.npz",
+      "sha256": "cf2d29f5c19dafb8e19fbf784c056995360761e165f1b8c0aa42750b94149177",
+      "window": [
+        5018,
+        5276,
+        512,
+        512
+      ],
+      "gt_unique_values": [
+        0,
+        1
+      ],
+      "pos_fraction": 0.132725
+    }
+  ]
+}

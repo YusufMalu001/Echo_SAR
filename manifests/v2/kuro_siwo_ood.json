@@ -1,0 +1,4164 @@
+{
+  "dataset": "kuro_siwo",
+  "source": "https://huggingface.co/datasets/orion-ai-lab/Kuro-Siwo-Webdataset/resolve/main/test_GRD/shard-00000.tar",
+  "license": "CC-BY-4.0",
+  "generated_at": "2026-11-29T04:54:59.805441+00:00",
+  "sampling_seed": 42,
+  "scan_limit": 120,
+  "cap": 24,
+  "n_chips": 24,
+  "records": [
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000004",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000004.npz",
+      "sha256": "a1092e737d6e5a7bd8084e30c03bf7705ece12f6a8f86cea55b39d623714caa4",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "08ed4c4d-6530-59c3-9a55-f6766341f728",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 3.501674107142857,
+        "pflood": 54.7233737244898,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-137845 5137275, -137845 5139515, -135605 5139515, -135605 5137275, -137845 5137275))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000005",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000005.npz",
+      "sha256": "4a495074242050644cf2721da4b5831c1a3a9feacbddbe952819b37f0c9978d0",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "09701d53-a206-5974-9239-fbe4e2431559",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 4.926658163265306,
+        "pflood": 11.276307397959183,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-149045 5146235, -149045 5148475, -146805 5148475, -146805 5146235, -149045 5146235))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000006",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000006.npz",
+      "sha256": "ae6afa477d239f19ee1edf9ff2a79d078dd55935f765b82ad1490eb9f6f62e56",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "09e0ef79-c92f-592a-aec2-1c904e0ca535",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 5.229591836734694,
+        "pflood": 5.221619897959184,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-124405 5130555, -124405 5132795, -122165 5132795, -122165 5130555, -124405 5130555))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000007",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000007.npz",
+      "sha256": "bcbacba4c8405cb710151c5fe637115219ad21c7c78b2fbb7d9ffcb3b9e5ffa7",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "09ef00dc-da07-5020-9e5d-75f3a948c64c",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 8.181202168367347,
+        "pflood": 10.11639030612245,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-133365 5132795, -133365 5135035, -131125 5135035, -131125 5132795, -133365 5132795))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000012",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000012.npz",
+      "sha256": "90cd5ebae83342c681ded7f644b98d3ba3b5a745d76b148f25475728e9209a0e",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "11d78e2a-cd84-5015-87d7-93a3552cce8c",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 0.0,
+        "pflood": 0.02391581632653061,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-153525 5143995, -153525 5146235, -151285 5146235, -151285 5143995, -153525 5143995))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000018",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000018.npz",
+      "sha256": "f1f953f778689e328c0c02220e310012e7631adbbb14eb344b46c2b24d3b4367",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "1772b92f-b811-5a36-9d45-2c8bd096f9fe",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 1.6701211734693877,
+        "pflood": 11.013233418367347,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-151285 5148475, -151285 5150715, -149045 5150715, -149045 5148475, -151285 5148475))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000023",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000023.npz",
+      "sha256": "bbfacb24d6699f769d707571dabc53c5d2db72ba9f3144908ffdf08ea9c8c4c0",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "1d445e65-8c14-5089-b8d8-256f72ae98ae",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 0.7971938775510204,
+        "pflood": 32.708864795918366,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-142325 5137275, -142325 5139515, -140085 5139515, -140085 5137275, -142325 5137275))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000025",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000025.npz",
+      "sha256": "8053b28fbe2b1f05dd2a3decb17de61df4644116964b740464f6bb97be1d8cc9",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "1f3b6e35-d54e-53de-80ae-8b63b1e2903c",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 2.3856026785714284,
+        "pflood": 7.704878826530612,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-142325 5141755, -142325 5143995, -140085 5143995, -140085 5141755, -142325 5141755))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000030",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000030.npz",
+      "sha256": "78194fdbca80a841b1d2dd50d27a7298d17b4d82f7d2906fd11169c30f32b701",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "265243fa-3ce9-5437-91b9-94d6c0cee1cb",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 0.0,
+        "pflood": 1.5166613520408163,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-146805 5128315, -146805 5130555, -144565 5130555, -144565 5128315, -146805 5128315))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000038",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000038.npz",
+      "sha256": "30dde9d4fc96152f3ca249fe8f70c734d61aa82d6a08e01861b9f4e9bb5df465",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "3aa5e27a-4832-5775-a8e4-c781bf2c573b",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 2.7762276785714284,
+        "pflood": 51.32134885204081,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-151285 5146235, -151285 5148475, -149045 5148475, -149045 5146235, -151285 5146235))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000039",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000039.npz",
+      "sha256": "0215b20a889ec2103874bc9614384ed9a0011f92d62b2da2fbe4bbf32f6fe125",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "3ae387b5-71f1-5863-bb2e-2ea2ffb78f59",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 1.432955994897959,
+        "pflood": 13.915019132653061,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-137845 5132795, -137845 5135035, -135605 5135035, -135605 5132795, -137845 5132795))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000040",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000040.npz",
+      "sha256": "7348c3ebff791706f7214ecf56c168ea4fc7d8a69de7b50b4decf4bfc0d0fb4d",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "3b084380-6eb4-514c-b30f-decf9851252d",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 0.0,
+        "pflood": 8.01578443877551,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-146805 5143995, -146805 5146235, -144565 5146235, -144565 5143995, -146805 5143995))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000043",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000043.npz",
+      "sha256": "dec82a6983ed71e6f921105865edd03b98d079a125f3f3a613b6dd3fd1d75646",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "41b9b8bb-7a0c-5b99-bf3d-7ee22db8edf2",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 0.2770248724489796,
+        "pflood": 3.244579081632653,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-128885 5126075, -128885 5128315, -126645 5128315, -126645 5126075, -128885 5126075))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000050",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000050.npz",
+      "sha256": "1b665d5d0de0c9fc730f9de0dc8efa191ffe74888dfe021375bff9b4802261af",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "4c724600-2467-5502-b920-fb5534c0ad9c",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 0.0,
+        "pflood": 0.16143176020408162,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-124405 5126075, -124405 5128315, -122165 5128315, -122165 5126075, -124405 5126075))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000051",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000051.npz",
+      "sha256": "b6240898a5a10c4a713f3b83c1c9a433c0ee89e7cd7dfc95907b40005b61716d",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "4d0671ac-64fc-5006-aaf5-933d759e41cb",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 0.0,
+        "pflood": 0.08370535714285714,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-135605 5137275, -135605 5139515, -133365 5139515, -133365 5137275, -135605 5137275))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000068",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000068.npz",
+      "sha256": "a4a412cdc7390290c130f59c78bfc3fdc9d3c907541ccc7b8a34e48a2e6464dc",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "6419b5fe-6b73-5a9f-93d9-96b9b045d84c",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 2.2181919642857144,
+        "pflood": 19.228316326530614,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-144565 5141755, -144565 5143995, -142325 5143995, -142325 5141755, -144565 5141755))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000069",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000069.npz",
+      "sha256": "dcf5855ac7211dd60e21ece7fde5dab5cd0602a904e1d36e2ea257d36a862465",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "65710a99-843c-5f3e-a3d3-a4e4b7a3745c",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 4.950573979591836,
+        "pflood": 63.44268176020408,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-126645 5128315, -126645 5130555, -124405 5130555, -124405 5128315, -126645 5128315))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000072",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000072.npz",
+      "sha256": "bfbabf18695cc6560905144864b3a70f8e0c6707df7bd542dbd8cbbb9f8c30b8",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "695fc510-655e-5e1f-9b02-824744e1d98b",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 1.3133769132653061,
+        "pflood": 6.915656887755102,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-140085 5139515, -140085 5141755, -137845 5141755, -137845 5139515, -140085 5139515))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000077",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000077.npz",
+      "sha256": "06b95e7a6d2b0204c2e4512d93cbd20a09fd80e0331a50dc3a6478da717f5217",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "6e8bea5b-8dd2-5b2d-9d39-448ae5d71a27",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 4.846938775510204,
+        "pflood": 8.615672831632653,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-146805 5139515, -146805 5141755, -144565 5141755, -144565 5139515, -146805 5139515))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000088",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000088.npz",
+      "sha256": "dac4d31219a9eb834a4e9c3439165f8638f7fa7e077847564abafa5137d3c9f3",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "7c16ab92-196e-57d5-9902-82a645cbe6bc",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 0.0,
+        "pflood": 7.965959821428571,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-126645 5126075, -126645 5128315, -124405 5128315, -124405 5126075, -126645 5126075))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000091",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000091.npz",
+      "sha256": "989034a9ecb62bf920fb6044816c7d4adae65d601f63c723badf28281494e0e4",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "7d2676ca-ac94-5fc2-9ff8-c0262774b12c",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 0.0,
+        "pflood": 2.2441007653061225,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-151285 5135035, -151285 5137275, -149045 5137275, -149045 5135035, -151285 5135035))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000096",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000096.npz",
+      "sha256": "a97955b25c145a00005e88f2a5a886c9edf50810610329612638180f271b0814",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "81f7f249-5989-5aef-9e4e-1a632616c897",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 5.865353954081633,
+        "pflood": 39.29966517857143,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-131125 5130555, -131125 5132795, -128885 5132795, -128885 5130555, -131125 5130555))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000113",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000113.npz",
+      "sha256": "5515040bd39aee747fbf458e661a3519b0e2d58f986a2951b936cb4f0140a262",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "9e93b18b-419d-519d-aaca-5a91cfbb099f",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 4.342713647959184,
+        "pflood": 28.585379464285715,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-140085 5137275, -140085 5139515, -137845 5139515, -137845 5137275, -140085 5137275))"
+      }
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "118",
+      "chip_id": "ks_000119",
+      "split": "test_ood",
+      "label_provenance": "hand-made",
+      "training_only": false,
+      "npz_path": "raw/kuro_siwo_ood/000119.npz",
+      "sha256": "74545a22da17ca78cc199258b036f25aa9a1480377bc223703e95432c28a375b",
+      "info": {
+        "sources": {
+          "SL1": {
+            "source_date": "2014-11-11",
+            "s1_ids": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 1
+          },
+          "SL2": {
+            "source_date": "2014-10-30",
+            "s1_ids": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ],
+            "master": false,
+            "coverage": 100.0,
+            "crank": 2
+          },
+          "MS1": {
+            "source_date": "2015-02-03",
+            "s1_ids": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ],
+            "master": true,
+            "coverage": 100.0,
+            "crank": 1
+          }
+        },
+        "datasets": {
+          "MS1_IVH_118_01_20150203": {
+            "name": "MS1_IVH_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVH",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVH_118_01_20141111": {
+            "name": "SL1_IVH_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVH_118_01_20141030": {
+            "name": "SL2_IVH_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVH",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MS1_IVV_118_01_20150203": {
+            "name": "MS1_IVV_118_01_20150203",
+            "master": true,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "MS",
+            "pname": "IVV",
+            "rank": "1",
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "SL1_IVV_118_01_20141111": {
+            "name": "SL1_IVV_118_01_20141111",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 1,
+            "source_date": "2014-11-11",
+            "sources": [
+              "28ed917b-2331-541b-ae57-dc1ddbbaaab9"
+            ]
+          },
+          "SL2_IVV_118_01_20141030": {
+            "name": "SL2_IVV_118_01_20141030",
+            "master": false,
+            "nodata": 0.0,
+            "dtype": "float32",
+            "ptype": "SL",
+            "pname": "IVV",
+            "rank": 2,
+            "source_date": "2014-10-30",
+            "sources": [
+              "a3d0834a-8c0c-5841-9c39-631dd2d01c59"
+            ]
+          },
+          "MK0_MNA_118_01_20150203": {
+            "name": "MK0_MNA_118_01_20150203",
+            "master": false,
+            "nodata": 0,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MNA",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_MLU_118_01_20150203": {
+            "name": "MK0_MLU_118_01_20150203",
+            "master": false,
+            "nodata": 3,
+            "dtype": "uint8",
+            "ptype": "MK",
+            "pname": "MLU",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          },
+          "MK0_DEM_118_01_20150203": {
+            "name": "MK0_DEM_118_01_20150203",
+            "master": false,
+            "nodata": NaN,
+            "dtype": "float32",
+            "ptype": "MK",
+            "pname": "DEM",
+            "rank": 0,
+            "source_date": "2015-02-03",
+            "sources": [
+              "8b732d4c-1109-5c85-aa91-7a534313391b"
+            ]
+          }
+        },
+        "grid_id": "abce4963-95bf-5e7a-8b04-d53d17a9f1d3",
+        "slavecov": 2,
+        "mastercov": 1,
+        "gvalid": true,
+        "pcovered": 100.0,
+        "pwater": 6.814014668367347,
+        "pflood": 36.778539540816325,
+        "actid": 118,
+        "flood_date": "2015-02-02 00:00:00",
+        "aoiid": 1,
+        "revision": 1,
+        "version": 1,
+        "geom": "POLYGON ((-131125 5132795, -131125 5135035, -128885 5135035, -128885 5132795, -131125 5132795))"
+      }
+    }
+  ]
+}

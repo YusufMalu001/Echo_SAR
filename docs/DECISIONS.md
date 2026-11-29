@@ -25,3 +25,10 @@ Log every non-trivial or ambiguous decision here using the format:
   2. Pure vectorized `numpy` + `scipy` implementations for all speckle filters and D8 flow-accumulation HAND (with optional `pysheds` adapter if installed).
 - **Choice**: Option 2 (vectorized `numpy` + `scipy`).
 - **Reason**: Keeps `echo_sar_core` lightweight, deterministic, fast in CI, and free of `llvmlite` binary overhead while remaining 100% vectorized on 512x512 chips.
+
+## 2026-11-29 — M10 v2 Metric Policy & OOD Dataset Selection
+- **Options Considered**:
+  1. Keep v1 chip-mean IoU on 5 demo chips and download monolithic `mmflood.zip` (11.26 GB).
+  2. Adopt pooled event-level IoU/F1 as primary, gate chip IoU at `>= 0.5%` positive area (reporting false-alarm $\text{km}^2$ for near-empty chips), archive v1 tables, and use streamable/windowed subsets of `Kuro Siwo` (`CC-BY-4.0`, 24 chips) and `UrbanSARFloods` (`CC-BY-4.0`, 5 windows across 2 events) alongside all 446 `Sen1Floods11` hand-labeled chips.
+- **Choice**: Option 2.
+- **Reason**: Eliminates near-empty chip IoU collapse (`Pakistan_43105`, `0.1036%` positive), avoids multi-GB monolithic archive downloads on Tier A CPU, and provides real multi-class/urban OOD evaluation.
