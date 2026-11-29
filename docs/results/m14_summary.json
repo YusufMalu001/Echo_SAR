@@ -1,0 +1,392 @@
+{
+  "config_hash": "a4bde883a7",
+  "alpha": 0.1,
+  "e28_sen1floods11_agg": {
+    "split": {
+      "mean_cov": 0.8918,
+      "cov_ci": [
+        0.8377,
+        0.935
+      ],
+      "mean_set_size": 1.2179
+    },
+    "mondrian": {
+      "mean_cov": 0.8912,
+      "cov_ci": [
+        0.8374,
+        0.9343
+      ],
+      "mean_set_size": 1.1978
+    },
+    "weighted": {
+      "mean_cov": 0.8987,
+      "cov_ci": [
+        0.8573,
+        0.9338
+      ],
+      "mean_set_size": 1.2348
+    },
+    "aci": {
+      "mean_cov": 0.8879,
+      "cov_ci": [
+        0.831,
+        0.9343
+      ],
+      "mean_set_size": 1.205
+    },
+    "kshot": {
+      "mean_cov": 0.9102,
+      "cov_ci": [
+        0.8786,
+        0.9385
+      ],
+      "mean_set_size": 1.2899
+    }
+  },
+  "e28_per_event_and_ood": [
+    {
+      "dataset": "sen1floods11",
+      "event": "Bolivia",
+      "split_cov": 0.9542,
+      "split_size": 1.1161,
+      "mondrian_cov": 0.9542,
+      "mondrian_size": 1.1066,
+      "weighted_cov": 0.9459,
+      "weighted_size": 1.0803,
+      "aci_cov": 0.9542,
+      "aci_size": 1.1161,
+      "kshot_cov": 0.8808,
+      "kshot_size": 0.9483
+    },
+    {
+      "dataset": "sen1floods11",
+      "event": "Ghana",
+      "split_cov": 0.9657,
+      "split_size": 1.2137,
+      "mondrian_cov": 0.9633,
+      "mondrian_size": 1.1326,
+      "weighted_cov": 0.9477,
+      "weighted_size": 1.1064,
+      "aci_cov": 0.9633,
+      "aci_size": 1.1957,
+      "kshot_cov": 0.9117,
+      "kshot_size": 0.9986
+    },
+    {
+      "dataset": "sen1floods11",
+      "event": "India",
+      "split_cov": 0.9365,
+      "split_size": 1.1857,
+      "mondrian_cov": 0.9347,
+      "mondrian_size": 1.1385,
+      "weighted_cov": 0.9177,
+      "weighted_size": 1.1141,
+      "aci_cov": 0.9288,
+      "aci_size": 1.1528,
+      "kshot_cov": 0.9767,
+      "kshot_size": 1.4839
+    },
+    {
+      "dataset": "sen1floods11",
+      "event": "Mekong",
+      "split_cov": 0.9676,
+      "split_size": 1.1182,
+      "mondrian_cov": 0.9675,
+      "mondrian_size": 1.1181,
+      "weighted_cov": 0.9738,
+      "weighted_size": 1.1538,
+      "aci_cov": 0.9627,
+      "aci_size": 1.0891,
+      "kshot_cov": 0.9674,
+      "kshot_size": 1.0867
+    },
+    {
+      "dataset": "sen1floods11",
+      "event": "Nigeria",
+      "split_cov": 0.9377,
+      "split_size": 1.2501,
+      "mondrian_cov": 0.9353,
+      "mondrian_size": 1.212,
+      "weighted_cov": 0.9508,
+      "weighted_size": 1.3128,
+      "aci_cov": 0.9183,
+      "aci_size": 1.1726,
+      "kshot_cov": 0.8929,
+      "kshot_size": 1.0891
+    },
+    {
+      "dataset": "sen1floods11",
+      "event": "Pakistan",
+      "split_cov": 0.7695,
+      "split_size": 1.2296,
+      "mondrian_cov": 0.7695,
+      "mondrian_size": 1.2107,
+      "weighted_cov": 0.8052,
+      "weighted_size": 1.3267,
+      "aci_cov": 0.7371,
+      "aci_size": 1.1455,
+      "kshot_cov": 0.8544,
+      "kshot_size": 1.5113
+    },
+    {
+      "dataset": "sen1floods11",
+      "event": "Paraguay",
+      "split_cov": 0.9212,
+      "split_size": 1.2865,
+      "mondrian_cov": 0.9217,
+      "mondrian_size": 1.268,
+      "weighted_cov": 0.9243,
+      "weighted_size": 1.3031,
+      "aci_cov": 0.9137,
+      "aci_size": 1.2547,
+      "kshot_cov": 0.8012,
+      "kshot_size": 0.9678
+    },
+    {
+      "dataset": "sen1floods11",
+      "event": "Somalia",
+      "split_cov": 0.7003,
+      "split_size": 1.2628,
+      "mondrian_cov": 0.7004,
+      "mondrian_size": 1.2669,
+      "weighted_cov": 0.7434,
+      "weighted_size": 1.3684,
+      "aci_cov": 0.6858,
+      "aci_size": 1.2276,
+      "kshot_cov": 0.9404,
+      "kshot_size": 1.8947
+    },
+    {
+      "dataset": "sen1floods11",
+      "event": "Spain",
+      "split_cov": 0.8763,
+      "split_size": 1.2751,
+      "mondrian_cov": 0.8762,
+      "mondrian_size": 1.2826,
+      "weighted_cov": 0.9101,
+      "weighted_size": 1.4094,
+      "aci_cov": 0.8948,
+      "aci_size": 1.3437,
+      "kshot_cov": 0.9257,
+      "kshot_size": 1.4712
+    },
+    {
+      "dataset": "sen1floods11",
+      "event": "Sri-Lanka",
+      "split_cov": 0.9322,
+      "split_size": 1.1645,
+      "mondrian_cov": 0.9315,
+      "mondrian_size": 1.1394,
+      "weighted_cov": 0.9087,
+      "weighted_size": 1.0848,
+      "aci_cov": 0.9414,
+      "aci_size": 1.2054,
+      "kshot_cov": 0.9455,
+      "kshot_size": 1.209
+    },
+    {
+      "dataset": "sen1floods11",
+      "event": "USA",
+      "split_cov": 0.8487,
+      "split_size": 1.2946,
+      "mondrian_cov": 0.8484,
+      "mondrian_size": 1.3008,
+      "weighted_cov": 0.8577,
+      "weighted_size": 1.3232,
+      "aci_cov": 0.8669,
+      "aci_size": 1.3523,
+      "kshot_cov": 0.916,
+      "kshot_size": 1.5279
+    },
+    {
+      "dataset": "kuro_siwo",
+      "event": "kuro_siwo_OOD",
+      "split_cov": 0.8768,
+      "split_size": 1.5415,
+      "mondrian_cov": 0.8778,
+      "mondrian_size": 1.5152,
+      "weighted_cov": 0.9323,
+      "weighted_size": 1.6892,
+      "aci_cov": NaN,
+      "aci_size": NaN,
+      "kshot_cov": NaN,
+      "kshot_size": NaN
+    },
+    {
+      "dataset": "urbansarfloods",
+      "event": "urbansarfloods_OOD",
+      "split_cov": 0.9028,
+      "split_size": 1.1916,
+      "mondrian_cov": 0.904,
+      "mondrian_size": 1.176,
+      "weighted_cov": 0.8112,
+      "weighted_size": 0.9804,
+      "aci_cov": NaN,
+      "aci_size": NaN,
+      "kshot_cov": NaN,
+      "kshot_size": NaN
+    }
+  ],
+  "e29_crc_recall": {
+    "target_recall": 0.9,
+    "mean_crc_recall": 0.8974,
+    "violation_rate": 0.5455,
+    "per_event": [
+      {
+        "event": "Bolivia",
+        "lambda_crc": 0.3317,
+        "uncal_fnr": 0.0781,
+        "crc_fnr": 0.0447,
+        "crc_recall": 0.9553,
+        "violated": false
+      },
+      {
+        "event": "Ghana",
+        "lambda_crc": 0.3769,
+        "uncal_fnr": 0.2717,
+        "crc_fnr": 0.2036,
+        "crc_recall": 0.7964,
+        "violated": true
+      },
+      {
+        "event": "India",
+        "lambda_crc": 0.3668,
+        "uncal_fnr": 0.2067,
+        "crc_fnr": 0.1415,
+        "crc_recall": 0.8585,
+        "violated": true
+      },
+      {
+        "event": "Mekong",
+        "lambda_crc": 0.3065,
+        "uncal_fnr": 0.0844,
+        "crc_fnr": 0.0483,
+        "crc_recall": 0.9517,
+        "violated": false
+      },
+      {
+        "event": "Nigeria",
+        "lambda_crc": 0.3417,
+        "uncal_fnr": 0.1793,
+        "crc_fnr": 0.1163,
+        "crc_recall": 0.8837,
+        "violated": true
+      },
+      {
+        "event": "Pakistan",
+        "lambda_crc": 0.3568,
+        "uncal_fnr": 0.2463,
+        "crc_fnr": 0.1911,
+        "crc_recall": 0.8089,
+        "violated": true
+      },
+      {
+        "event": "Paraguay",
+        "lambda_crc": 0.3266,
+        "uncal_fnr": 0.1055,
+        "crc_fnr": 0.0478,
+        "crc_recall": 0.9522,
+        "violated": false
+      },
+      {
+        "event": "Somalia",
+        "lambda_crc": 0.3417,
+        "uncal_fnr": 0.2203,
+        "crc_fnr": 0.1294,
+        "crc_recall": 0.8706,
+        "violated": true
+      },
+      {
+        "event": "Spain",
+        "lambda_crc": 0.3166,
+        "uncal_fnr": 0.0632,
+        "crc_fnr": 0.0339,
+        "crc_recall": 0.9661,
+        "violated": false
+      },
+      {
+        "event": "Sri-Lanka",
+        "lambda_crc": 0.3417,
+        "uncal_fnr": 0.1455,
+        "crc_fnr": 0.1077,
+        "crc_recall": 0.8923,
+        "violated": true
+      },
+      {
+        "event": "USA",
+        "lambda_crc": 0.3317,
+        "uncal_fnr": 0.0996,
+        "crc_fnr": 0.064,
+        "crc_recall": 0.936,
+        "violated": false
+      }
+    ]
+  },
+  "e30_aurc_mean": {
+    "entropy": 0.1335,
+    "ensemble_disagreement": 0.1019,
+    "conformal_set_size": 0.1335
+  },
+  "e31_active_learning": {
+    "1": {
+      "n_events": 11,
+      "uncertainty_iou": 0.3684,
+      "uncertainty_ci": [
+        0.2124,
+        0.533
+      ],
+      "random_iou": 0.4581,
+      "random_ci": [
+        0.343,
+        0.5785
+      ],
+      "delta_iou": -0.0897
+    },
+    "5": {
+      "n_events": 11,
+      "uncertainty_iou": 0.5115,
+      "uncertainty_ci": [
+        0.39,
+        0.6333
+      ],
+      "random_iou": 0.4807,
+      "random_ci": [
+        0.3699,
+        0.5935
+      ],
+      "delta_iou": 0.0308
+    },
+    "10": {
+      "n_events": 11,
+      "uncertainty_iou": 0.5339,
+      "uncertainty_ci": [
+        0.4124,
+        0.6612
+      ],
+      "random_iou": 0.4693,
+      "random_ci": [
+        0.3665,
+        0.5861
+      ],
+      "delta_iou": 0.0646
+    },
+    "20": {
+      "n_events": 9,
+      "uncertainty_iou": 0.5431,
+      "uncertainty_ci": [
+        0.405,
+        0.6801
+      ],
+      "random_iou": 0.4345,
+      "random_ci": [
+        0.2966,
+        0.5863
+      ],
+      "delta_iou": 0.1086
+    }
+  },
+  "figures": [
+    "docs/figures/m14_coverage_vs_event_a4bde883a7.png",
+    "docs/figures/m14_risk_coverage_and_budget_a4bde883a7.png"
+  ]
+}
