@@ -1,0 +1,250 @@
+{
+  "config_hash": "f7cde9b7db",
+  "foundation_model_note": "TerraMind-1.0-small/base (apache-2.0) verified on HuggingFace; skipped because host is CPU-only (CUDA unavailable). Ran Steps 2 & 4 per M13-lite Rule 1.",
+  "held_out_events": [
+    "Bolivia",
+    "India",
+    "Spain"
+  ],
+  "val_event": "Ghana",
+  "loeo_scope_note": "Full 11-event LOEO dropped for compute; evaluated 3 pre-registered held-out events (Bolivia, India, Spain) with Ghana as validation early-stopping event.",
+  "classical_static_db": {
+    "by_event": {
+      "Bolivia": 0.705081,
+      "India": 0.52453,
+      "Spain": 0.559923
+    },
+    "mean_iou": 0.5965,
+    "ece_by_event": {
+      "Bolivia": 0.0536,
+      "India": 0.0769,
+      "Spain": 0.1835
+    }
+  },
+  "tuned_unet": {
+    "5pct": {
+      "mean_held_out_iou": 0.5228,
+      "event_ci_95": [
+        0.4417,
+        0.6786
+      ],
+      "seed_std_mean": 0.0516,
+      "mean_by_event": {
+        "Bolivia": 0.4417,
+        "India": 0.4482,
+        "Spain": 0.6786
+      },
+      "std_by_event": {
+        "Bolivia": 0.1118,
+        "India": 0.0255,
+        "Spain": 0.0178
+      },
+      "mean_gen_gap": -0.2291,
+      "mean_ece_before": 0.3427,
+      "mean_ece_after": 0.1448,
+      "seeds": [
+        {
+          "seed": 42,
+          "n_train_chips": 14,
+          "best_epoch": 16,
+          "val_event_iou": 0.3751,
+          "held_out_ious": {
+            "Bolivia": 0.589098,
+            "India": 0.482662,
+            "Spain": 0.703543
+          },
+          "mean_held_out_iou": 0.5918,
+          "gen_gap": -0.2167,
+          "temperature": 0.1353,
+          "ece_before": 0.3357,
+          "ece_after": 0.0399
+        },
+        {
+          "seed": 123,
+          "n_train_chips": 14,
+          "best_epoch": 3,
+          "val_event_iou": 0.2569,
+          "held_out_ious": {
+            "Bolivia": 0.417472,
+            "India": 0.440021,
+            "Spain": 0.66866
+          },
+          "mean_held_out_iou": 0.5087,
+          "gen_gap": -0.2518,
+          "temperature": 0.1353,
+          "ece_before": 0.4173,
+          "ece_after": 0.3511
+        },
+        {
+          "seed": 456,
+          "n_train_chips": 14,
+          "best_epoch": 16,
+          "val_event_iou": 0.2491,
+          "held_out_ious": {
+            "Bolivia": 0.318434,
+            "India": 0.421889,
+            "Spain": 0.663511
+          },
+          "mean_held_out_iou": 0.4679,
+          "gen_gap": -0.2189,
+          "temperature": 0.2122,
+          "ece_before": 0.275,
+          "ece_after": 0.0434
+        }
+      ]
+    },
+    "25pct": {
+      "mean_held_out_iou": 0.6152,
+      "event_ci_95": [
+        0.5254,
+        0.6993
+      ],
+      "seed_std_mean": 0.0149,
+      "mean_by_event": {
+        "Bolivia": 0.6993,
+        "India": 0.5254,
+        "Spain": 0.6208
+      },
+      "std_by_event": {
+        "Bolivia": 0.0089,
+        "India": 0.0063,
+        "Spain": 0.0565
+      },
+      "mean_gen_gap": -0.0973,
+      "mean_ece_before": 0.2463,
+      "mean_ece_after": 0.0506,
+      "seeds": [
+        {
+          "seed": 42,
+          "n_train_chips": 70,
+          "best_epoch": 4,
+          "val_event_iou": 0.566,
+          "held_out_ious": {
+            "Bolivia": 0.70596,
+            "India": 0.534107,
+            "Spain": 0.543232
+          },
+          "mean_held_out_iou": 0.5944,
+          "gen_gap": -0.0285,
+          "temperature": 0.1353,
+          "ece_before": 0.3258,
+          "ece_after": 0.0711
+        },
+        {
+          "seed": 123,
+          "n_train_chips": 70,
+          "best_epoch": 5,
+          "val_event_iou": 0.5383,
+          "held_out_ious": {
+            "Bolivia": 0.705262,
+            "India": 0.519406,
+            "Spain": 0.643348
+          },
+          "mean_held_out_iou": 0.6227,
+          "gen_gap": -0.0844,
+          "temperature": 0.3342,
+          "ece_before": 0.1938,
+          "ece_after": 0.0412
+        },
+        {
+          "seed": 456,
+          "n_train_chips": 70,
+          "best_epoch": 6,
+          "val_event_iou": 0.4495,
+          "held_out_ious": {
+            "Bolivia": 0.686812,
+            "India": 0.522826,
+            "Spain": 0.675954
+          },
+          "mean_held_out_iou": 0.6285,
+          "gen_gap": -0.1791,
+          "temperature": 0.2922,
+          "ece_before": 0.2194,
+          "ece_after": 0.0396
+        }
+      ]
+    },
+    "100pct": {
+      "mean_held_out_iou": 0.6203,
+      "event_ci_95": [
+        0.5231,
+        0.7028
+      ],
+      "seed_std_mean": 0.0132,
+      "mean_by_event": {
+        "Bolivia": 0.7028,
+        "India": 0.5231,
+        "Spain": 0.635
+      },
+      "std_by_event": {
+        "Bolivia": 0.0103,
+        "India": 0.0026,
+        "Spain": 0.0427
+      },
+      "mean_gen_gap": -0.1486,
+      "mean_ece_before": 0.2767,
+      "mean_ece_after": 0.0756,
+      "seeds": [
+        {
+          "seed": 42,
+          "n_train_chips": 280,
+          "best_epoch": 1,
+          "val_event_iou": 0.496,
+          "held_out_ious": {
+            "Bolivia": 0.705911,
+            "India": 0.524412,
+            "Spain": 0.575227
+          },
+          "mean_held_out_iou": 0.6018,
+          "gen_gap": -0.1059,
+          "temperature": 0.1353,
+          "ece_before": 0.3687,
+          "ece_after": 0.1482
+        },
+        {
+          "seed": 123,
+          "n_train_chips": 280,
+          "best_epoch": 1,
+          "val_event_iou": 0.4852,
+          "held_out_ious": {
+            "Bolivia": 0.713509,
+            "India": 0.525386,
+            "Spain": 0.656986
+          },
+          "mean_held_out_iou": 0.632,
+          "gen_gap": -0.1467,
+          "temperature": 0.2074,
+          "ece_before": 0.2665,
+          "ece_after": 0.0392
+        },
+        {
+          "seed": 456,
+          "n_train_chips": 280,
+          "best_epoch": 1,
+          "val_event_iou": 0.4339,
+          "held_out_ious": {
+            "Bolivia": 0.68894,
+            "India": 0.519367,
+            "Spain": 0.672678
+          },
+          "mean_held_out_iou": 0.627,
+          "gen_gap": -0.1931,
+          "temperature": 0.311,
+          "ece_before": 0.1949,
+          "ece_after": 0.0395
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "wilcoxon_p": 1.0,
+    "p_holm": 1.0,
+    "winner": "no reliable difference"
+  },
+  "onnx_export": {
+    "path": "docs/results/m13_lite_unet.onnx",
+    "size_kb": 9.07,
+    "cpu_512x512_mean_ms": 132.61
+  },
+  "figure": "docs/figures/m13_lite_learning_and_gap_f7cde9b7db.png"
+}

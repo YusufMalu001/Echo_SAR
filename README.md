@@ -105,7 +105,13 @@ In full 11-event LOEO, `static_db+none` achieves `0.5021 [0.3819, 0.6204]`, with
 | `GBDT dB+ratio_diff` (E16) | UrbanSARFloods Open IoU | `0.4361` (vs `0.1517` dB-only) | LOEO `flooded_urban = 0.0` (0 urban train px in fold) |
 | WorldCover `Built-up (50)` (E18) | `static_db` IoU | `0.0338` (`79.9%` omission) | `DESCENDING=0.6278` vs `ASCENDING=0.3235` |
 
-*(Note: M12 temporal HMM/BOCPD and M13 Tier B GPU foundation-model sections are omitted pending execution; see [docs/README_GAPS.md](docs/README_GAPS.md).)*
+*(Note: M12 temporal HMM/BOCPD and M13 Tier B GPU foundation-model fine-tuning are omitted pending execution; see [docs/README_GAPS.md](docs/README_GAPS.md).)*
+
+### 7c-bis. Deep Learning vs. Classical (M13-lite, 3 Held-Out Events)
+
+![TunedFloodUNet label-efficiency curve and held-out comparison against static_db](docs/figures/m13_lite_learning_and_gap_f7cde9b7db.png)
+
+On 3 pre-registered held-out events (`Bolivia`, `India`, `Spain`; `Ghana` validation, 3 seeds), `TunedFloodUNet` (100% labels) reaches `0.6203 [0.5231, 0.7028]` (seed std `0.0132`) vs. `static_db` `0.5965`, with Holm-corrected Wilcoxon `p_holm = 1.0` (**no reliable difference**). Temperature scaling lowers 100% U-Net ECE from `0.2767` to `0.0756`, and ONNX export (`9.07 KB`) runs `512×512` CPU inference in `132.61 ms`.
 
 ### 7d. Uncertainty Under Shift
 
@@ -160,7 +166,10 @@ Across 7 ECHO-C corruptions × 5 severities (`N=22`), `gbdt` (`0.4823`) and `sta
 | `GBDT (13 physics features, M11)` | Tree (GBDT) | OOD/Multi-class (UsF Open=0.3793) | UsF Open=0.5500 | N/A | 0.4823 | EVALUATED |
 | `MultiClassFloodUNet (13 ch, Tier A CPU, M11)` | CNN | OOD/Multi-class (UsF=0.0000) | 0.0000 | N/A | 0.0106 | EVALUATED (Tier A) |
 | `Temporal HMM / BOCPD (M12)` | Temporal | PENDING | PENDING | PENDING | PENDING | PENDING |
-| `Geospatial Foundation Models (M13, Tier B GPU)` | Foundation Model | PENDING | PENDING | PENDING | PENDING | PENDING (Tier B) |
+| `TunedFloodUNet (100%, 3 seeds, M13-lite)` | CNN (3-event held-out) | 0.6203 (Bolivia/India/Spain) | ECE=0.0756 | N/A | N/A | EVALUATED (no reliable difference) |
+| `TunedFloodUNet (25%, 3 seeds, M13-lite)` | CNN (3-event held-out) | 0.6152 (Bolivia/India/Spain) | ECE=0.0506 | N/A | N/A | EVALUATED (no reliable difference) |
+| `TunedFloodUNet (5%, 3 seeds, M13-lite)` | CNN (3-event held-out) | 0.5228 (Bolivia/India/Spain) | ECE=0.1448 | N/A | N/A | EVALUATED (no reliable difference) |
+| `TerraMind-1.0-small/base (M13)` | Foundation Model | SKIPPED (CPU-only host) | N/A | N/A | N/A | SKIPPED (Tier B GPU required) |
 
 
 Evaluate offline predictions with `python -m benchmarks.echo_bench.evaluate --pred-dir <dir>`. See [ECHO_BENCH_DATA_CARD.md](docs/cards/ECHO_BENCH_DATA_CARD.md).

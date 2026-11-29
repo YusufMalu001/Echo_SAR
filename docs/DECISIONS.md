@@ -39,3 +39,10 @@ Log every non-trivial or ambiguous decision here using the format:
   2. Use precomputed Sentinel-1 SLC coherence bands (`sar[0..3]`) from `UrbanSARFloods_v1` alongside live `/vsicurl/` ESA WorldCover 10m v200 tiles on 44 stratified Sen1Floods11 chips (4/event × 11 events).
 - **Choice**: Option 2.
 - **Reason**: Aligns with M11's Tier A fallback ("use precomputed products") and keeps full E15–E18 re-runnable in under 1 minute on CPU while documenting exact HyP3/SNAP specifications.
+
+## 2026-11-29 — M13-lite Foundation Model Selection & Host Compute Constraint
+- **Options Considered**:
+  1. Fine-tune `ibm-esa-geospatial/TerraMind-1.0-base` / `small` (`apache-2.0`, native S1+S2+DEM) via `TerraTorch` on a 16 GB T4 GPU.
+  2. Document that `TerraMind-1.0-small` is the best-supported S1 foundation model for T4 LoRA/partial fine-tuning, but per M13-lite Rule 1 ("If none is usable, say so in M13_REPORT.md and run only steps 2 and 4"), skip foundation-model fine-tuning because this host has `CUDA available: False` (4-core i7-7600U CPU, `PyTorch 2.15.0+cpu`), and run Steps 2 & 4 (`FloodUNet` vs `static_db`).
+- **Choice**: Option 2.
+- **Reason**: Honest adherence to compute constraints; 27 ViT fine-tuning runs on a 4-core laptop CPU are infeasible, whereas a properly trained `FloodUNet` (3 seeds × 3 label fractions × 3 held-out events) runs cleanly and reproducibly.

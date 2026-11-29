@@ -83,15 +83,31 @@ def build_echo_bench_artifacts(
             "status": "PENDING",
         }
     )
+    m13_path = results_dir / "m13_lite_summary.json"
+    if m13_path.exists():
+        m13 = json.loads(m13_path.read_text())
+        for fk, lbl_name in (("100pct", "100%"), ("25pct", "25%"), ("5pct", "5%")):
+            u = m13["tuned_unet"][fk]
+            entries.append(
+                {
+                    "submission": f"TunedFloodUNet ({lbl_name}, 3 seeds, M13-lite)",
+                    "family": "CNN (3-event held-out)",
+                    "sen1floods11_event_iou": f"{u['mean_held_out_iou']} (Bolivia/India/Spain)",
+                    "sen1floods11_event_f1": f"ECE={u['mean_ece_after']}",
+                    "boundary_f1_2px": "N/A",
+                    "echo_c_mean_iou": "N/A",
+                    "status": f"EVALUATED ({m13['comparison']['winner']})",
+                }
+            )
     entries.append(
         {
-            "submission": "Geospatial Foundation Models (M13, Tier B GPU)",
+            "submission": "TerraMind-1.0-small/base (M13)",
             "family": "Foundation Model",
-            "sen1floods11_event_iou": "PENDING",
-            "sen1floods11_event_f1": "PENDING",
-            "boundary_f1_2px": "PENDING",
-            "echo_c_mean_iou": "PENDING",
-            "status": "PENDING (Tier B)",
+            "sen1floods11_event_iou": "SKIPPED (CPU-only host)",
+            "sen1floods11_event_f1": "N/A",
+            "boundary_f1_2px": "N/A",
+            "echo_c_mean_iou": "N/A",
+            "status": "SKIPPED (Tier B GPU required)",
         }
     )
 

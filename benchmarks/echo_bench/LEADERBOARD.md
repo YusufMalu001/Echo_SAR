@@ -12,4 +12,7 @@
 | `GBDT (13 physics features, M11)` | Tree (GBDT) | OOD/Multi-class (UsF Open=0.3793) | UsF Open=0.5500 | N/A | 0.4823 | EVALUATED |
 | `MultiClassFloodUNet (13 ch, Tier A CPU, M11)` | CNN | OOD/Multi-class (UsF=0.0000) | 0.0000 | N/A | 0.0106 | EVALUATED (Tier A) |
 | `Temporal HMM / BOCPD (M12)` | Temporal | PENDING | PENDING | PENDING | PENDING | PENDING |
-| `Geospatial Foundation Models (M13, Tier B GPU)` | Foundation Model | PENDING | PENDING | PENDING | PENDING | PENDING (Tier B) |
+| `TunedFloodUNet (100%, 3 seeds, M13-lite)` | CNN (3-event held-out) | 0.6203 (Bolivia/India/Spain) | ECE=0.0756 | N/A | N/A | EVALUATED (no reliable difference) |
+| `TunedFloodUNet (25%, 3 seeds, M13-lite)` | CNN (3-event held-out) | 0.6152 (Bolivia/India/Spain) | ECE=0.0506 | N/A | N/A | EVALUATED (no reliable difference) |
+| `TunedFloodUNet (5%, 3 seeds, M13-lite)` | CNN (3-event held-out) | 0.5228 (Bolivia/India/Spain) | ECE=0.1448 | N/A | N/A | EVALUATED (no reliable difference) |
+| `TerraMind-1.0-small/base (M13)` | Foundation Model | SKIPPED (CPU-only host) | N/A | N/A | N/A | SKIPPED (Tier B GPU required) |

@@ -60,3 +60,10 @@
 |---|---|---|---|---|
 | Under ECHO-C (7 corruptions × 5 severities, $N=22$ chips), `gbdt` (`0.4823`) and `static_db` (`0.3954`) retain higher mean IoU than adaptive thresholders (`hsba`/`kittler_illingworth` `0.2805`, `otsu` `0.2752`) and 4-epoch CPU `unet` (`0.0106`). | `docs/results/M17_RESULTS.md` | `m17-complete` | `SUPPORTED` | Directly observed in `m17_summary.json` (config `c3acab00ac`). |
 | Top-200 highest-error Sen1Floods11 chips decompose into `wind_roughened_water` (62.0%), `vegetation` (14.0%), `label_error_near_empty` (11.0%), `registration` (5.5%), `terrain` (3.5%), `shadow_or_nodata` (2.5%), `urban` (1.0%), and `permanent_water` (0.5%). | `docs/results/M17_RESULTS.md` | `m17-complete` | `SUPPORTED` | Directly observed in E40 (`m17_summary.json`). |
+
+## M13-lite Claims (Tuned U-Net vs. Classical on 3 Held-Out Events)
+
+| Claim | Evidence File | Commit | Status | Reason |
+|---|---|---|---|---|
+| On 3 pre-registered held-out events (`Bolivia`, `India`, `Spain`; `Ghana` val, 3 seeds), `TunedFloodUNet` (100% labels) achieves `0.6203 [0.5231, 0.7028]` (seed std `0.0132`) vs. `static_db` `0.5965`; Holm-corrected paired Wilcoxon yields `p_holm = 1.0` (`no reliable difference`). | `docs/results/M13_LITE_RESULTS.md` | `m13-lite-complete` | `SUPPORTED` | Directly observed in `m13_lite_summary.json` (config `f7cde9b7db`). |
+| Temperature scaling on `Ghana` lowers `TunedFloodUNet` (100%) held-out ECE from `0.2767` to `0.0756` (`0.0506` at 25% labels); ONNX export (`9.07 KB`) runs `512×512` CPU inference in `132.61 ms`. | `docs/results/M13_LITE_RESULTS.md` | `m13-lite-complete` | `SUPPORTED` | Directly measured in `m13_lite_summary.json` via ONNX Runtime CPU. |

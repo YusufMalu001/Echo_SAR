@@ -100,7 +100,13 @@ In full {{ datasets.sen1floods11_hand_events }}-event LOEO, `static_db+none` ach
 | `GBDT dB+ratio_diff` (E16) | UrbanSARFloods Open IoU | `{{ m11.e16['dB+ratio_diff'].open_flood_water.iou }}` (vs `{{ m11.e16.dB_only.open_flood_water.iou }}` dB-only) | LOEO `flooded_urban = 0.0` (0 urban train px in fold) |
 | WorldCover `Built-up (50)` (E18) | `static_db` IoU | `{{ m11.e18.worldcover_strata['Built-up (50)'].iou }}` (`{{ (m11.e18.worldcover_strata['Built-up (50)'].omission_error*100)|round(2) }}%` omission) | `DESCENDING={{ m11.e18.orbit_strata.DESCENDING.iou }}` vs `ASCENDING={{ m11.e18.orbit_strata.ASCENDING.iou }}` |
 
-*(Note: M12 temporal HMM/BOCPD and M13 Tier B GPU foundation-model sections are omitted pending execution; see [docs/README_GAPS.md](docs/README_GAPS.md).)*
+*(Note: M12 temporal HMM/BOCPD and M13 Tier B GPU foundation-model fine-tuning are omitted pending execution; see [docs/README_GAPS.md](docs/README_GAPS.md).)*
+
+### 7c-bis. Deep Learning vs. Classical (M13-lite, 3 Held-Out Events)
+
+![TunedFloodUNet label-efficiency curve and held-out comparison against static_db](docs/figures/m13_lite_learning_and_gap_f7cde9b7db.png)
+
+On 3 pre-registered held-out events (`Bolivia`, `India`, `Spain`; `Ghana` validation, 3 seeds), `TunedFloodUNet` (100% labels) reaches `{{ m13_lite.tuned_unet['100pct'].mean_held_out_iou }} [{{ m13_lite.tuned_unet['100pct'].event_ci_95[0] }}, {{ m13_lite.tuned_unet['100pct'].event_ci_95[1] }}]` (seed std `{{ m13_lite.tuned_unet['100pct'].seed_std_mean }}`) vs. `static_db` `{{ m13_lite.classical_static_db.mean_iou }}`, with Holm-corrected Wilcoxon `p_holm = {{ m13_lite.comparison.p_holm }}` (**{{ m13_lite.comparison.winner }}**). Temperature scaling lowers 100% U-Net ECE from `{{ m13_lite.tuned_unet['100pct'].mean_ece_before }}` to `{{ m13_lite.tuned_unet['100pct'].mean_ece_after }}`, and ONNX export (`{{ m13_lite.onnx_export.size_kb }} KB`) runs `512×512` CPU inference in `{{ m13_lite.onnx_export.cpu_512x512_mean_ms }} ms`.
 
 ### 7d. Uncertainty Under Shift
 

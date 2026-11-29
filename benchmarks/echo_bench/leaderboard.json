@@ -90,12 +90,39 @@
     "status": "PENDING"
   },
   {
-    "submission": "Geospatial Foundation Models (M13, Tier B GPU)",
+    "submission": "TunedFloodUNet (100%, 3 seeds, M13-lite)",
+    "family": "CNN (3-event held-out)",
+    "sen1floods11_event_iou": "0.6203 (Bolivia/India/Spain)",
+    "sen1floods11_event_f1": "ECE=0.0756",
+    "boundary_f1_2px": "N/A",
+    "echo_c_mean_iou": "N/A",
+    "status": "EVALUATED (no reliable difference)"
+  },
+  {
+    "submission": "TunedFloodUNet (25%, 3 seeds, M13-lite)",
+    "family": "CNN (3-event held-out)",
+    "sen1floods11_event_iou": "0.6152 (Bolivia/India/Spain)",
+    "sen1floods11_event_f1": "ECE=0.0506",
+    "boundary_f1_2px": "N/A",
+    "echo_c_mean_iou": "N/A",
+    "status": "EVALUATED (no reliable difference)"
+  },
+  {
+    "submission": "TunedFloodUNet (5%, 3 seeds, M13-lite)",
+    "family": "CNN (3-event held-out)",
+    "sen1floods11_event_iou": "0.5228 (Bolivia/India/Spain)",
+    "sen1floods11_event_f1": "ECE=0.1448",
+    "boundary_f1_2px": "N/A",
+    "echo_c_mean_iou": "N/A",
+    "status": "EVALUATED (no reliable difference)"
+  },
+  {
+    "submission": "TerraMind-1.0-small/base (M13)",
     "family": "Foundation Model",
-    "sen1floods11_event_iou": "PENDING",
-    "sen1floods11_event_f1": "PENDING",
-    "boundary_f1_2px": "PENDING",
-    "echo_c_mean_iou": "PENDING",
-    "status": "PENDING (Tier B)"
+    "sen1floods11_event_iou": "SKIPPED (CPU-only host)",
+    "sen1floods11_event_f1": "N/A",
+    "boundary_f1_2px": "N/A",
+    "echo_c_mean_iou": "N/A",
+    "status": "SKIPPED (Tier B GPU required)"
   }
 ]

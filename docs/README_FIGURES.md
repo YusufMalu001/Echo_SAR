@@ -27,6 +27,7 @@ Generated automatically by `scripts/build_readme.py`.
 | `loeo_bolivia_overlay.png` | 281.4 | `make figures` | `docs/results/*.json` & `data/raw/` |
 | `m11_feature_importance_bf6b236863.png` | 60.9 | `make figures` | `docs/results/*.json` & `data/raw/` |
 | `m11_what_thresholds_miss_bf6b236863.png` | 353.8 | `make figures` | `docs/results/*.json` & `data/raw/` |
+| `m13_lite_learning_and_gap_f7cde9b7db.png` | 154.9 | `make figures` | `docs/results/*.json` & `data/raw/` |
 | `m14_coverage_vs_event_a4bde883a7.png` | 148.4 | `make figures` | `docs/results/*.json` & `data/raw/` |
 | `m14_risk_coverage_and_budget_a4bde883a7.png` | 210.7 | `make figures` | `docs/results/*.json` & `data/raw/` |
 | `m15_connectivity_and_depth_sens_9e11fc3e07.png` | 168.3 | `make figures` | `docs/results/*.json` & `data/raw/` |

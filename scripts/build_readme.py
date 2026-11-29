@@ -47,6 +47,7 @@ def aggregate_metrics() -> dict[str, Any]:
     m15 = json.loads((res / "m15_summary.json").read_text())
     m16 = json.loads((res / "m16_summary.json").read_text())
     m17 = json.loads((res / "m17_summary.json").read_text())
+    m13_lite = json.loads((res / "m13_lite_summary.json").read_text())
     m8 = json.loads((res / "m8_benchmarks.json").read_text())
     lb = json.loads(Path("benchmarks/echo_bench/leaderboard.json").read_text())
     claims = _parse_claims_md(Path("docs/CLAIMS.md"))
@@ -130,6 +131,7 @@ def aggregate_metrics() -> dict[str, Any]:
             "shap_top": m17["e39_explainability"]["top_tree_shap"][:5],
             "taxonomy": m17["e40_failure_taxonomy_top200"],
         },
+        "m13_lite": m13_lite,
         "m8_512": m8_512,
         "leaderboard": lb,
         "claims": claims,
