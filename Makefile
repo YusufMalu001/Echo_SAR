@@ -1,7 +1,7 @@
 PYTHON ?= .venv/bin/python
 CLI ?= .venv/bin/echo-sar
 
-.PHONY: test lint typecheck reproduce reproduce-v2 benchmark clean-results
+.PHONY: test lint typecheck reproduce reproduce-v2 figures readme benchmark clean-results
 
 lint:
 	ruff check .
@@ -33,3 +33,9 @@ reproduce-v2:
 	$(PYTHON) scripts/build_paper_pdf.py
 	$(PYTHON) -m pytest --no-cov -q
 	@echo "=== make reproduce-v2 PASSED ==="
+
+figures:
+	$(PYTHON) scripts/make_figures_v2.py
+
+readme:
+	$(PYTHON) scripts/build_readme.py

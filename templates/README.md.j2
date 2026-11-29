@@ -1,0 +1,213 @@
+# ECHO-SAR (`v{{ version }}`)
+
+Event-level Sentinel-1 SAR flood mapping, physics-aware multi-class detection, shift-robust conformal uncertainty, and operational consequence modeling (**ECHO-Bench** & **ECHO-C**).
+
+![Version](https://img.shields.io/badge/version-{{ version }}-blue)
+![Python](https://img.shields.io/badge/python-3.11%2B-blue)
+![CI](https://img.shields.io/badge/CI-{{ ci_workflow }}-brightgreen)
+![License](https://img.shields.io/badge/license-{{ license }}-green)
+
+## Graphical Abstract
+
+![Graphical abstract showing Sentinel-1 VH backscatter, change confidence, connectivity-filtered FwDET depth, and India_Assam impact summary](docs/figures/00_graphical_abstract.png)
+
+## Abstract & Thesis
+
+Common SAR flood benchmarks average chip-level IoU across near-empty scenes, pool hand and weak labels, omit double-bounce vegetated and urban floods, and assume pixel exchangeability. **ECHO-SAR v{{ version }}** demonstrates that: (1) event-pooled evaluation across all {{ datasets.sen1floods11_hand_events }} Sen1Floods11 events ({{ datasets.sen1floods11_hand_chips }} chips) reverses small-demo rankings because {{ m10.near_empty_pct }}% of chips are near-empty; (2) open-water thresholds miss {{ (m11.e15.flooded_vegetation.mean_missed_fraction * 100) | round(2) }}% of flooded vegetation and {{ (m11.e15.flooded_urban.mean_missed_fraction * 100) | round(2) }}% of flooded urban area; and (3) `K=2` chip target-event recalibration restores conformal coverage to {{ m14.e28_agg.kshot.mean_cov }} under cross-event shift.
+
+- **RQ1 (Speckle & Boundaries)**: [Speckle Filtering](#7a-speckle-filtering-and-boundary-fidelity)
+- **RQ2/RQ5 (Generalization)**: [Cross-Event Generalization](#7b-cross-event-generalization)
+- **RQ3 (Beyond Open Water)**: [Beyond Open Water](#7c-beyond-open-water)
+- **RQ6 (Uncertainty Under Shift)**: [Uncertainty Under Shift](#7d-uncertainty-under-shift)
+- **RQ4/Ops (Hydrology, Service, & Stress-Test)**: [Hydrology & Impact](#7e-hydrology-depth-and-impact), [Operations](#7f-operations), [Robustness & Explainability](#7g-robustness-and-explainability)
+
+## Results at a Glance
+
+| Task | Best Method | Primary Metric (95% Event CI) | Reference Ceiling | Evidence |
+|---|---|---|---|---|
+| In-Dist LOEO (`{{ datasets.sen1floods11_hand_events }}` events) | `static_db+none` | IoU `{{ m10.by_tag['static_db+none'].event_iou_mean }}` `[{{ m10.by_tag['static_db+none'].event_iou_ci[0] }}, {{ m10.by_tag['static_db+none'].event_iou_ci[1] }}]` | `{{ m10.ceiling_1px }}` (±1 px) | [M10_v2_RESULTS.md](docs/results/M10_v2_RESULTS.md) |
+| External OOD (`Kuro Siwo`) | `static_db+none` | IoU `{{ m10.ood[0].iou | round(4) }}` (`F1 = {{ m10.ood[0].f1 | round(4) }}`) | N/A | [M10_v2_RESULTS.md](docs/results/M10_v2_RESULTS.md) |
+| Beyond Open Water (`UsF`) | `GBDT (dB+ratio_diff)` | Open Flood IoU `{{ m11.e16['dB+ratio_diff'].open_flood_water.iou }}` | N/A | [M11_RESULTS.md](docs/results/M11_RESULTS.md) |
+| Conformal Shift (`α=0.10`) | `K=2` Recalibration | Cov `{{ m14.e28_agg.kshot.mean_cov }}` `[{{ m14.e28_agg.kshot.cov_ci[0] }}, {{ m14.e28_agg.kshot.cov_ci[1] }}]` | Target `0.90` | [M14_RESULTS.md](docs/results/M14_RESULTS.md) |
+| ECHO-C Stress Test (`N=22`) | `gbdt` | Mean IoU `{{ m17.ranking.gbdt }}` | N/A | [M17_RESULTS.md](docs/results/M17_RESULTS.md) |
+
+**5 Headline Findings (`SUPPORTED` in [docs/CLAIMS.md](docs/CLAIMS.md)):**
+1. On {{ datasets.sen1floods11_hand_chips }} Sen1Floods11 chips ({{ datasets.sen1floods11_hand_events }} events), fixed `static_db+none` (`{{ m10.by_tag['static_db+none'].event_iou_mean }}`) beats all adaptive thresholders (`{{ m10.by_tag['hsba+refined_lee+terrain'].event_iou_mean }}`–`{{ m10.by_tag['kittler_illingworth+gamma_map'].event_iou_mean }}`, `p_holm < 0.01`) because `{{ m10.n_near_empty }}/{{ datasets.sen1floods11_hand_chips }}` chips are near-empty (`M10_v2_RESULTS.md`).
+2. Open-water `static_db` misses `{{ (m11.e15.flooded_vegetation.mean_missed_fraction * 100) | round(2) }}%` of `flooded_vegetation` and `{{ (m11.e15.flooded_urban.mean_missed_fraction * 100) | round(2) }}%` of `flooded_urban` (`M11_RESULTS.md`).
+3. `K=2` chip recalibration achieves `{{ m14.e28_agg.kshot.mean_cov }}` coverage across shifted events; source-calibrated CRC violates `FNR <= 0.10` on `{{ (m14.e29.violation_rate * 100) | round(2) }}%` of events (`M14_RESULTS.md`).
+4. Hydrologic connectivity filtering cuts false positives by `{{ m15.e32_fp_red }}%` with `{{ m15.e32_rec_loss }}%` mean recall loss (`M15_RESULTS.md`).
+5. Fast-path service replay processes chips in `1.32–2.12 s` (`{{ (m16.replay.within_6h_frac * 100) | round(0) }}%` within `6h` of S1 acquisition, `M16_SLO_AND_RESULTS.md`).
+
+## System Architecture
+
+```mermaid
+flowchart LR
+  A["Triggers & STAC Watcher"] --> B["echo_sar_core (Ingest, DEM, Masks, Detectors, Hydrology)"]
+  B --> C["echo_sar_analysis (Stats v2, Multi-Class, Conformal, Impact)"]
+  B --> D["echo-c (7 SAR Corruptions)"]
+  C --> E["ECHO-Bench & FastAPI / Next.js Workbench"]
+```
+
+| Package | Role | Key Modules |
+|---|---|---|
+| `packages/echo_sar_core` | Ingestion, DEM/WorldCover, detectors, hydrology, service | `datasets_v2.py`, `detectors.py`, `hydrology.py`, `pipeline.py` |
+| `packages/echo_sar_analysis` | Metrics v2, Stats v2, M11/M14/M15/M16/M17 suites | `stats_v2.py`, `multiclass.py`, `conformal_v2.py`, `impact.py` |
+| `packages/echo_c` | Pip-installable SAR corruption benchmark (`echo-c {{ version }}`) | `corruptions.py` |
+| `benchmarks/echo_bench` | Event splits, offline evaluator, leaderboard | `splits.json`, `evaluate.py`, `leaderboard.py` |
+| `packages/echo_sar_api` & `web` | FastAPI + SQLite/SSE + Next.js MapLibre workbench | `main.py`, `exports.py` |
+
+## Data & Protocol
+
+| Dataset | Size | Label Provenance | License | Role |
+|---|---|---|---|---|
+| Sen1Floods11 (`HandLabeled`) | {{ datasets.sen1floods11_hand_chips }} chips ({{ datasets.sen1floods11_hand_events }} events) | Hand-made (`-1, 0, 1`) | Research / `CC-BY-4.0` (`UNVERIFIED` repo LICENSE) | Primary LOEO |
+| Sen1Floods11 (`WeaklyLabeled`) | {{ datasets.sen1floods11_weak_chips }} chips | Weak / Derived | Same as Sen1Floods11 | Training-only |
+| Kuro Siwo (`test_GRD`) | {{ datasets.kuro_siwo_chips }} chips | Hand-made (`0, 1, 2`) | `CC-BY-4.0` | External OOD |
+| UrbanSARFloods (`v1`) | {{ datasets.urbansarfloods_chips }} windows (2 events) | Hand-made (`0, 1, 2`) | `CC-BY-4.0` | Urban/Coherence OOD |
+
+- **Metric Policy ([METRIC_POLICY_v2.md](docs/results/METRIC_POLICY_v2.md))**: Pooled event-level IoU/F1 primary; chip IoU gated at `>= 0.5%` positive area (reporting false-alarm $\text{km}^2$ for near-empty chips); Boundary F1 at `1, 2, 3, 5 px`.
+- **Statistics v2**: Event-level bootstrap CIs, variogram-justified spatial block bootstrap (`range = {{ m10.sbb.variogram_range_px }} px` on `{{ m10.sbb.chip_id }}`), random-intercept LMM (`ICC = {{ m10.lmm_icc }}`), Holm-Wilcoxon, Bayesian signed-rank, and power analysis (`45–86` events for $\Delta\text{IoU}=0.05$).
+
+## Results
+
+### 7a. Speckle Filtering and Boundary Fidelity
+
+![Event IoU and Boundary F1 comparison across speckle filters and thresholders with label-noise ceiling](docs/figures/01_speckle_filter_v2.png)
+
+| Pipeline | Event IoU [95% CI] | Event F1 | Boundary F1 (2 px) | Mean FA ($\text{km}^2$) |
+|---|---|---|---|---|
+{% for r in m10.event_summary -%}
+| `{{ r.method_tag }}` | {{ r.event_iou_mean }} `[{{ r.event_iou_ci[0] }}, {{ r.event_iou_ci[1] }}]` | {{ r.event_f1_mean }} | {{ r.boundary_f1_2px }} | {{ r.false_alarm_km2_mean }} |
+{% endfor %}
+
+Across {{ datasets.sen1floods11_hand_events }} events, `otsu+refined_lee` (`{{ m10.by_tag['otsu+refined_lee'].boundary_f1_2px }}`) and `otsu+gamma_map` (`{{ m10.by_tag['otsu+gamma_map'].boundary_f1_2px }}`) raise Boundary F1 slightly over `otsu+none` (`{{ m10.by_tag['otsu+none'].boundary_f1_2px }}`), while `static_db+none` retains the highest Boundary F1 (`{{ m10.by_tag['static_db+none'].boundary_f1_2px }}`) and lowest false-alarm area (`{{ m10.by_tag['static_db+none'].false_alarm_km2_mean }} km²`). All adaptive thresholders fall below `static_db+none` because near-empty chips force bimodal splits on dry land.
+
+### 7b. Cross-Event Generalization
+
+![Per-event IoU bar chart across all 11 Sen1Floods11 events and paired LMM forest plot](docs/figures/02_cross_event_iou_forest.png)
+
+In full {{ datasets.sen1floods11_hand_events }}-event LOEO, `static_db+none` achieves `{{ m10.by_tag['static_db+none'].event_iou_mean }} [{{ m10.by_tag['static_db+none'].event_iou_ci[0] }}, {{ m10.by_tag['static_db+none'].event_iou_ci[1] }}]`, with LMM showing negative $\Delta\text{IoU}$ for all adaptive methods (`-0.1500` to `-0.2708`, `p_holm < 0.01`, `ICC = {{ m10.lmm_icc }}`). On external OOD, `static_db+none` transfers to `Kuro Siwo` (`IoU = {{ m10.ood[0].iou | round(4) }}`) and `UrbanSARFloods` (`Weihui = {{ m10.ood[1].iou | round(4) }}`, `NovaKakhovka = {{ m10.ood[2].iou | round(4) }}`). Power analysis shows `45–86` events are required to detect $\Delta\text{IoU}=0.05$ at 80% power.
+
+### 7c. Beyond Open Water
+
+![Stacked bar chart of missed flooded area by class and GBDT physics feature ablation](docs/figures/03_beyond_open_water.png)
+![Atlas showing urban flood pixels in Weihui missed by Otsu and detected by M11 multi-class GBDT](docs/figures/m11_what_thresholds_miss_bf6b236863.png)
+
+| Class / Stratum | Metric | Value / 95% CI | Caveat |
+|---|---|---|---|
+| `flooded_vegetation` (E15) | Missed by `static_db` | `{{ (m11.e15.flooded_vegetation.mean_missed_fraction * 100) | round(2) }}%` `[{{ (m11.e15.flooded_vegetation.ci_95[0]*100)|round(2) }}%, {{ (m11.e15.flooded_vegetation.ci_95[1]*100)|round(2) }}%]` | `N={{ m11.e15.flooded_vegetation.n_events }}` events |
+| `flooded_urban` (E15) | Missed by `static_db` | `{{ (m11.e15.flooded_urban.mean_missed_fraction * 100) | round(2) }}%` `[{{ (m11.e15.flooded_urban.ci_95[0]*100)|round(2) }}%, {{ (m11.e15.flooded_urban.ci_95[1]*100)|round(2) }}%]` | `N={{ m11.e15.flooded_urban.n_events }}` events |
+| `GBDT dB+ratio_diff` (E16) | UrbanSARFloods Open IoU | `{{ m11.e16['dB+ratio_diff'].open_flood_water.iou }}` (vs `{{ m11.e16.dB_only.open_flood_water.iou }}` dB-only) | LOEO `flooded_urban = 0.0` (0 urban train px in fold) |
+| WorldCover `Built-up (50)` (E18) | `static_db` IoU | `{{ m11.e18.worldcover_strata['Built-up (50)'].iou }}` (`{{ (m11.e18.worldcover_strata['Built-up (50)'].omission_error*100)|round(2) }}%` omission) | `DESCENDING={{ m11.e18.orbit_strata.DESCENDING.iou }}` vs `ASCENDING={{ m11.e18.orbit_strata.ASCENDING.iou }}` |
+
+*(Note: M12 temporal HMM/BOCPD and M13 Tier B GPU foundation-model sections are omitted pending execution; see [docs/README_GAPS.md](docs/README_GAPS.md).)*
+
+### 7d. Uncertainty Under Shift
+
+![Conformal coverage across 11 LOEO events and active-learning annotation budget curves](docs/figures/04_uncertainty_under_shift.png)
+![Ensemble agreement map where 1 indicates unanimous detector agreement and 0 indicates split](docs/figures/ensemble_agreement_map.png)
+
+| Method (`α=0.10`) | Sen1Floods11 Cov [95% CI] | Mean Set Size | Kuro Siwo OOD Cov | UrbanSARFloods OOD Cov |
+|---|---|---|---|---|
+| Split Conformal | `{{ m14.e28_agg.split.mean_cov }}` `[{{ m14.e28_agg.split.cov_ci[0] }}, {{ m14.e28_agg.split.cov_ci[1] }}]` | `{{ m14.e28_agg.split.mean_set_size }}` | `{{ m14.e28_ood[0].split_cov }}` | `{{ m14.e28_ood[1].split_cov }}` |
+| Weighted CP (Tibshirani) | `{{ m14.e28_agg.weighted.mean_cov }}` `[{{ m14.e28_agg.weighted.cov_ci[0] }}, {{ m14.e28_agg.weighted.cov_ci[1] }}]` | `{{ m14.e28_agg.weighted.mean_set_size }}` | `{{ m14.e28_ood[0].weighted_cov }}` | `{{ m14.e28_ood[1].weighted_cov }}` |
+| **K=2 Event Recalibration** | **`{{ m14.e28_agg.kshot.mean_cov }}` `[{{ m14.e28_agg.kshot.cov_ci[0] }}, {{ m14.e28_agg.kshot.cov_ci[1] }}]`** | `{{ m14.e28_agg.kshot.mean_set_size }}` | N/A | N/A |
+
+Source-calibrated CRC achieves `{{ m14.e29.mean_crc_recall }}` mean recall but violates `FNR <= 0.10` on `{{ (m14.e29.violation_rate*100)|round(2) }}%` of events. `ensemble_disagreement` achieves the lowest selective AURC (`{{ m14.e30.ensemble_disagreement }}` vs `{{ m14.e30.entropy }}` entropy), and active learning gains `+{{ m14.e31['20'].delta_iou }}` IoU over random at `K=20` chips.
+
+### 7e. Hydrology, Depth, and Impact
+
+![Connectivity filter false-positive reduction and India Assam/Bihar exposure comparison](docs/figures/05_hydrology_india_impact.png)
+
+Hydrologic connectivity filtering removes `{{ m15.e32_fp_red }}%` of false positives with `{{ m15.e32_rec_loss }}%` recall loss across 11 events. On the India case study, `India_Assam` (`STRONG` ref) yields `{{ m15.assam.exposed_population.mean | round(0) | int }}` `[{{ m15.assam.exposed_population.min | round(0) | int }}, {{ m15.assam.exposed_population.max | round(0) | int }}]` exposed people and `{{ m15.assam.flooded_area_km2.mean }} km²`, while `India_Bihar` (`WEAK` ref) yields `{{ m15.bihar.exposed_population.mean | round(0) | int }}` `[{{ m15.bihar.exposed_population.min | round(0) | int }}, {{ m15.bihar.exposed_population.max | round(0) | int }}]` exposed people. FwDET depth (`UNVALIDATED`) shifts from `{{ m15.e33[0].mean_depth_m }} m` (`0m` noise) to `{{ m15.e33[3].mean_depth_m }} m` (`5m` DEM noise).
+
+### 7f. Operations
+
+![Fast-path latency breakdown and accuracy-latency Pareto frontier across detectors](docs/figures/06_operations_pareto.png)
+
+Replaying 3 historic events with real CDSE STAC timestamps completes chip processing in `1.32–2.12 s` (`{{ (m16.replay.within_6h_frac*100)|round(0) }}%` mapped within `6h`, `3.001 h` incl. 3.0 h NRT downlink). `static_db` strictly Pareto-dominates (`IoU = {{ m16.pareto[0].pooled_iou }}` at `{{ m16.pareto[0].mean_latency_ms }} ms` mean).
+
+### 7g. Robustness and Explainability
+
+![ECHO-C robustness curves across 7 corruptions and top-200 failure taxonomy distribution](docs/figures/07_robustness_explain_failure.png)
+
+Across 7 ECHO-C corruptions × 5 severities (`N=22`), `gbdt` (`{{ m17.ranking.gbdt }}`) and `static_db` (`{{ m17.ranking.static_db }}`) lead robustness over adaptive thresholders (`{{ m17.ranking.otsu }}`–`{{ m17.ranking.hsba }}`). Grad-CAM passes weight-randomization sanity (`Spearman r = {{ m17.sanity.spearman_corr_after_randomization }}`), with a null deletion-AUC faithfulness result (`{{ m17.del_ins.auc_deletion_attr }}` vs `{{ m17.del_ins.auc_deletion_random }}` random) on the 4-epoch CPU U-Net.
+
+## Failure Analysis
+
+![Pakistan_demo diagnostic showing unimodal VH backscatter, 0.1036% flood reference, and 54,001 Otsu false positives](docs/figures/08_pakistan_diagnostic.png)
+![Error atlas showing highest-error evaluations across Sen1Floods11 demo events](docs/figures/error_atlas.png)
+
+- **`Pakistan_demo` Root Cause ([PAKISTAN_FAILURE.md](docs/diagnostics/PAKISTAN_FAILURE.md))**: `Pakistan_43105` has `271/261,675` (`0.1036%`) positive pixels, `0.00%` JRC permanent-water FP overlap, `+0.0010` max registration shift IoU gain, and `0-day` acquisition gap. Unsupervised Otsu forces a bimodal split on unimodal dry land, causing `54,001` FPs (`5.4001 km²`).
+- **Top-200 Error Taxonomy (E40)**: `wind_roughened_water` (`{{ m17.taxonomy.wind_roughened_water }}`), `vegetation` (`{{ m17.taxonomy.vegetation }}`), `label_error_near_empty` (`{{ m17.taxonomy.label_error_near_empty }}`), `registration` (`{{ m17.taxonomy.registration }}`), `terrain` (`{{ m17.taxonomy.terrain }}`), `shadow_or_nodata` (`{{ m17.taxonomy.shadow_or_nodata }}`), `urban` (`{{ m17.taxonomy.urban }}`), `permanent_water` (`{{ m17.taxonomy.permanent_water }}`).
+
+## ECHO-Bench
+
+| Submission | Family | Sen1Floods11 Event IoU | Event F1 | Boundary F1 (2 px) | ECHO-C Mean IoU | Status |
+|---|---|---|---|---|---|---|
+{% for e in leaderboard -%}
+| `{{ e.submission }}` | {{ e.family }} | {{ e.sen1floods11_event_iou }} | {{ e.sen1floods11_event_f1 }} | {{ e.boundary_f1_2px }} | {{ e.echo_c_mean_iou }} | {{ e.status }} |
+{% endfor %}
+
+Evaluate offline predictions with `python -m benchmarks.echo_bench.evaluate --pred-dir <dir>`. See [ECHO_BENCH_DATA_CARD.md](docs/cards/ECHO_BENCH_DATA_CARD.md).
+
+## Workbench
+
+| Swipe View (`1440x900`) | Side-by-Side Comparison |
+|---|---|
+| ![Workbench swipe comparison view at 1440x900](docs/figures/workbench_swipe.png) | ![Workbench side-by-side algorithm comparison table](docs/figures/workbench_compare.png) |
+
+| Uncertainty Review | Job Execution & GeoJSON/PDF Export |
+|---|---|
+| ![Workbench uncertainty review panel](docs/figures/workbench_uncertainty.png) | ![Workbench completed detection job with export buttons](docs/figures/workbench_export.png) |
+
+![20-second animated walkthrough of the ECHO-SAR workbench from swipe comparison to export](docs/figures/workbench_walkthrough.gif)
+
+## Compute & Cost
+
+| Scene Size | Method | Runtime (ms) | Peak Traced Mem (MB) |
+|---|---|---|---|
+{% for r in m8_512 -%}
+| `{{ r.scene_size }}` | `{{ r.method }}` | {{ r.runtime_ms }} | {{ r.peak_mem_mb }} |
+{% endfor %}
+
+All v2.0.0 experiments ran on **Tier A (CPU)**.
+
+## Reproducibility
+
+```bash
+git clone {{ repo_url }} && cd Echo_SAR
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.lock
+pip install -e packages/echo_c -e packages/echo_sar_core -e packages/echo_sar_analysis -e packages/echo_sar_api
+make reproduce-v2
+```
+
+- `make figures` regenerates all figures in `docs/figures/` ([README_FIGURES.md](docs/README_FIGURES.md)).
+- `make readme` regenerates `README.md` from `docs/results/readme_metrics.json`.
+
+## Limitations & Threats to Validity
+
+- **Power & Sample Size**: Detecting $\Delta\text{IoU}=0.05$ at 80% power requires `45–86` events (`N=11` currently).
+- **Pending Tiers**: M12 (temporal stacks/HMM/BOCPD) and M13 (Tier B 16 GB GPU foundation models) are not yet executed ([README_GAPS.md](docs/README_GAPS.md)).
+- **Unvalidated Depth & Weak Bihar Ref**: FwDET depths are `UNVALIDATED` (`±5m` DEM noise shifts depth `0.183 -> 1.666 m`); `India_Bihar` lacks a public agency vector.
+{% if weak_claims -%}
+- **Archived/Weak v1 Claims**: {{ weak_claims | length }} v1 small-demo claims remain marked `WEAK` in [docs/CLAIMS.md](docs/CLAIMS.md) and are excluded from headline findings.
+{% endif %}
+
+## Roadmap, Citation, & Contributing
+
+- **How to Contribute to ECHO-Bench**: Generate `<chip_id>.tif` predictions on `benchmarks/echo_bench/splits.json`, run `python -m benchmarks.echo_bench.evaluate --pred-dir <dir>`, and open a PR with your model card.
+- **Data Sources & Licenses**: Documented in [docs/SOURCES.md](docs/SOURCES.md) and [DATA_LICENSES.md](DATA_LICENSES.md).
+
+```bibtex
+@software{echo_sar_v2,
+  author = {Bhai Wala, Yusuf Malu},
+  title = {ECHO-SAR: Reproducible Sentinel-1 SAR Flood Analytics and ECHO-Bench},
+  version = {{ '{' }}{{ version }}{{ '}' }},
+  year = {2026},
+  url = {{ '{' }}{{ repo_url }}{{ '}' }}
+}
+```
+
+**Author**: **Yusuf Malu Bhai Wala** — [GitHub](https://github.com/YusufMalu001) | [LinkedIn](https://www.linkedin.com/in/yusuf-malu-bhai-wala/)
